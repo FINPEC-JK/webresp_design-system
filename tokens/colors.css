@@ -22,6 +22,7 @@
   --side-2: #211E18;      /* nav hover */
   --side-3: #2B2820;      /* badges, scrollbar */
   --side-border: #322E26; /* dividers inside dark chrome */
+  --side-app-dark: #1d1814; /* menu lateral quando a aplicação está no tema escuro (padrão PMC²) */
   --side-text: #B7B1A4;   /* nav label rest state */
   --side-text-dim: #837D71; /* group labels, secondary nav text */
   --side-active-bg: #2D2920; /* active nav row */

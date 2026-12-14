@@ -34,6 +34,15 @@
   /* ---- App shell dimensions ---- */
   --sidebar-w: 264px;
   --sidebar-w-collapsed: 76px;
+  --sidebar-drawer-w: 284px;  /* gaveta do menu no celular (até 760px) */
+  --nav-item-h: 44px;
+  --nav-icon: 20px;
+  --login-panel-min: 400px;
+  --release-tab-w: 42px;
+  --release-panel-max: 390px;
+  --kanban-col-w: 296px;
+  --kanban-col-collapsed: 44px;
+  --kanban-bp: 768px;
   --topbar-h: 68px;
   --content-max: 1320px;
 }
