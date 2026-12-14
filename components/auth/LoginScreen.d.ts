@@ -34,6 +34,16 @@ export interface LoginScreenProps {
   /** @default "Esqueci a senha" */
   forgotLabel?: React.ReactNode;
   onForgot?: () => void;
+  /** Rótulo do campo de usuário. @default "E-mail de acesso" */
+  emailLabel?: React.ReactNode;
+  /** false = troca o link "Esqueci minha senha" pelo aviso de recuperação indisponível. @default true */
+  recoveryAvailable?: boolean;
+  recoveryUnavailableText?: React.ReactNode;
+  /** Selo do ambiente no canto superior direito (ex.: "Homologação"). Omitir em produção. */
+  environment?: React.ReactNode;
+  /** Tema atual; com onToggleTheme, mostra o botão de tema no canto superior direito. */
+  theme?: "light" | "dark" | null;
+  onToggleTheme?: () => void;
   /** Small foot note. Defaults to "O reset de senha é feito pelo botão acima" for SSO-only. */
   footnote?: React.ReactNode;
   /** Full-bleed image on the right (real product imagery). */

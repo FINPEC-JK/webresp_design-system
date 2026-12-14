@@ -10,41 +10,23 @@ const __ds_scope = {};
 
 // components/auth/LoginScreen.jsx
 try { (() => {
-const DEFAULT_NOTES = [{
-  title: "Correções de validação",
-  items: []
-}, {
-  title: "Evolução da plataforma",
-  items: []
-}, {
-  title: "Requisitos funcionais",
-  items: []
-}, {
-  title: "Requisitos não funcionais",
-  items: []
-}];
+const DEFAULT_NOTES = [
+  { title: "Correções de validação", items: [] },
+  { title: "Evolução da plataforma", items: [] },
+  { title: "Requisitos funcionais", items: [] },
+  { title: "Requisitos não funcionais", items: [] }
+];
 function MsLogo() {
-  const sq = bg => /*#__PURE__*/React.createElement("span", {
-    style: {
-      width: 12,
-      height: 12,
-      background: bg,
-      display: "block"
-    }
+  const sq = (bg) => React.createElement("span", {
+    style: { width: 12, height: 12, background: bg, display: "block" }
   });
-  return /*#__PURE__*/React.createElement("span", {
+  return React.createElement("span", {
     "aria-hidden": "true",
-    style: {
-      display: "grid",
-      gridTemplateColumns: "12px 12px",
-      gap: 2
-    }
+    style: { display: "grid", gridTemplateColumns: "12px 12px", gap: 2 }
   }, sq("#F25022"), sq("#7FBA00"), sq("#00A4EF"), sq("#FFB900"));
 }
-function Chevron({
-  open
-}) {
-  return /*#__PURE__*/React.createElement("svg", {
+function Chevron({ open }) {
+  return React.createElement("svg", {
     width: "16",
     height: "16",
     viewBox: "0 0 24 24",
@@ -53,17 +35,10 @@ function Chevron({
     strokeWidth: "2.2",
     strokeLinecap: "round",
     strokeLinejoin: "round"
-  }, /*#__PURE__*/React.createElement("path", {
+  }, React.createElement("path", {
     d: open ? "m15 6-6 6 6 6" : "m9 6 6 6-6 6"
   }));
 }
-
-/**
- * Standard FINPEC login screen (all systems): dark left panel with brand
- * lockup, title, description and the access block (SSO, user+password or
- * both) + full-bleed product image on the right with an expandable vertical
- * "Release notes" tab.
- */
 function LoginScreen({
   logoSrc = "",
   systemName = "",
@@ -73,11 +48,17 @@ function LoginScreen({
   heading = "Acesse sua conta",
   subheading = null,
   methods = "sso",
-  ssoLabel = "Entrar com Microsoft",
+  ssoLabel = "Entrar com Microsoft (SSO)",
+  emailLabel = "E-mail de acesso",
   onSso,
   onSubmit,
-  forgotLabel = "Esqueci a senha",
+  forgotLabel = "Esqueci minha senha",
   onForgot,
+  recoveryAvailable = true,
+  recoveryUnavailableText = "A recuperação de senha por e-mail não está disponível neste ambiente. Procure o administrador.",
+  environment = null,
+  theme = null,
+  onToggleTheme,
   footnote = null,
   imageSrc = "",
   release = null,
@@ -88,302 +69,192 @@ function LoginScreen({
   const [open, setOpen] = React.useState(defaultReleaseOpen);
   const [user, setUser] = React.useState("");
   const [pass, setPass] = React.useState("");
+  const [showPass, setShowPass] = React.useState(false);
   const showSso = methods === "sso" || methods === "both";
   const showPwd = methods === "password" || methods === "both";
-  const sub = subheading != null ? subheading : methods === "sso" ? "Use sua conta corporativa Microsoft para acessar a plataforma." : methods === "password" ? "Informe seu usuário e senha para acessar a plataforma." : "Use sua conta corporativa Microsoft ou seu usuário e senha.";
+  const sub = subheading != null ? subheading : methods === "sso" ? "Use sua conta corporativa Microsoft para acessar a plataforma." : methods === "password" ? "Informe seu e-mail de acesso e senha para acessar a plataforma." : "Entre com sua conta Microsoft ou com seu e-mail de acesso e senha.";
   const note = footnote != null ? footnote : methods === "sso" ? "O reset de senha é feito pelo botão acima" : null;
-  const inputS = {
-    width: "100%",
-    boxSizing: "border-box",
-    height: 48,
-    padding: "0 14px",
-    background: "#1A1917",
-    border: "1px solid #34322D",
-    borderRadius: 6,
-    color: "#F2EFE9",
-    font: "400 15px/1 var(--font-ui)",
-    outline: "none"
-  };
-  const labelS = {
-    display: "block",
-    font: "500 13px/1 var(--font-ui)",
-    color: "#BDB8AE",
-    marginBottom: 8
-  };
-  const bg = imageSrc ? "#3a3128 url(\"" + imageSrc + "\") center/cover no-repeat" : "#3a3128";
-  return /*#__PURE__*/React.createElement("div", {
-    className: className,
-    style: {
-      display: "grid",
-      gridTemplateColumns: "500px minmax(0,1fr)",
-      height: "100%",
-      minHeight: 640,
-      background: "#0F0F0E"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      background: "#0F0F0E",
-      color: "#fff",
-      padding: "112px 40px 48px",
-      display: "flex",
-      flexDirection: "column",
-      overflowY: "auto",
-      boxSizing: "border-box"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 22
-    }
-  }, logoSrc ? /*#__PURE__*/React.createElement("img", {
+  const inputS = { width: "100%", boxSizing: "border-box", height: 48, padding: "0 14px", background: "#1A1917", border: "1px solid #34322D", borderRadius: 6, color: "#F2EFE9", font: "400 15px/1 var(--font-ui)", outline: "none" };
+  const labelS = { display: "block", font: "500 13px/1 var(--font-ui)", color: "#BDB8AE", marginBottom: 8 };
+  const eye = (off) => React.createElement("svg", {
+    width: "18",
+    height: "18",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "1.9",
+    strokeLinecap: "round",
+    strokeLinejoin: "round"
+  }, off ? React.createElement(React.Fragment, null, React.createElement("path", {
+    d: "M10.7 5.1A9.8 9.8 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-2.2 3M6.6 6.6C3.9 8.4 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 5.4-1.6"
+  }), React.createElement("path", {
+    d: "M9.9 9.9a3 3 0 0 0 4.2 4.2M2 2l20 20"
+  })) : React.createElement(React.Fragment, null, React.createElement("path", {
+    d: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"
+  }), React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "3"
+  })));
+  const sunMoon = theme === "dark" ? React.createElement("svg", {
+    width: "16",
+    height: "16",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round"
+  }, React.createElement("path", {
+    d: "M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"
+  })) : React.createElement("svg", {
+    width: "16",
+    height: "16",
+    viewBox: "0 0 24 24",
+    fill: "none",
+    stroke: "currentColor",
+    strokeWidth: "2",
+    strokeLinecap: "round"
+  }, React.createElement("circle", {
+    cx: "12",
+    cy: "12",
+    r: "4"
+  }), React.createElement("path", {
+    d: "M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+  }));
+  return React.createElement("div", {
+    className: ["fp-login", className].filter(Boolean).join(" ")
+  }, React.createElement("div", {
+    className: "fp-login-panel"
+  }, React.createElement("div", {
+    style: { display: "flex", alignItems: "center", gap: 22 }
+  }, logoSrc ? React.createElement("img", {
     src: logoSrc,
     alt: "FINPEC",
-    style: {
-      width: 104,
-      height: "auto",
-      flex: "none"
-    }
-  }) : /*#__PURE__*/React.createElement("span", {
-    style: {
-      font: "var(--fw-bold) 20px/1 var(--font-display)",
-      letterSpacing: "var(--ls-brand)"
-    }
-  }, "FINPEC"), (systemName || systemTagline) && /*#__PURE__*/React.createElement("div", {
-    style: {
-      minWidth: 0
-    }
-  }, systemName && /*#__PURE__*/React.createElement("div", {
-    style: {
-      font: "500 26px/1.1 var(--font-display)",
-      color: "#fff"
-    }
-  }, systemName), systemTagline && /*#__PURE__*/React.createElement("div", {
-    style: {
-      font: "400 13px/1.3 var(--font-ui)",
-      color: "#C9C5BD",
-      textTransform: "uppercase",
-      marginTop: 12
-    }
-  }, systemTagline))), title && /*#__PURE__*/React.createElement("h1", {
-    style: {
-      font: "400 38px/1.2 var(--font-display)",
-      letterSpacing: "-0.01em",
-      color: "#fff",
-      margin: "56px 0 0",
-      textWrap: "pretty"
-    }
-  }, title), description && /*#__PURE__*/React.createElement("p", {
-    style: {
-      font: "400 16px/1.5 var(--font-ui)",
-      color: "#C9C5BD",
-      margin: "52px 0 0",
-      textWrap: "pretty"
-    }
-  }, description), /*#__PURE__*/React.createElement("div", {
-    style: {
-      marginTop: "auto",
-      paddingTop: 64
-    }
-  }, /*#__PURE__*/React.createElement("h2", {
-    style: {
-      font: "400 26px/1.2 var(--font-display)",
-      color: "#fff",
-      margin: 0
-    }
-  }, heading), /*#__PURE__*/React.createElement("p", {
-    style: {
-      font: "400 13px/1.45 var(--font-ui)",
-      color: "#C9C5BD",
-      margin: "14px 0 26px"
-    }
-  }, sub), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 16
-    }
-  }, showSso && /*#__PURE__*/React.createElement("button", {
+    style: { width: 104, height: "auto", flex: "none" }
+  }) : React.createElement("span", {
+    style: { font: "var(--fw-bold) 20px/1 var(--font-display)", letterSpacing: "var(--ls-brand)" }
+  }, "FINPEC"), (systemName || systemTagline) && React.createElement("div", {
+    style: { minWidth: 0 }
+  }, systemName && React.createElement("div", {
+    style: { font: "500 26px/1.1 var(--font-display)", color: "#fff" }
+  }, systemName), systemTagline && React.createElement("div", {
+    style: { font: "400 13px/1.3 var(--font-ui)", color: "#C9C5BD", textTransform: "uppercase", marginTop: 12 }
+  }, systemTagline))), title && React.createElement("h1", {
+    style: { font: "600 26px/1.2 var(--font-display)", letterSpacing: "-0.01em", color: "#fff", margin: "28px 0 0", textWrap: "balance" }
+  }, title), description && React.createElement("p", {
+    style: { font: "400 14px/1.5 var(--font-ui)", color: "#C9C5BD", margin: "14px 0 0", textWrap: "pretty" }
+  }, description), React.createElement("div", {
+    style: { marginTop: "auto", paddingTop: 24 }
+  }, React.createElement("h2", {
+    style: { font: "600 22px/1.2 var(--font-display)", color: "#fff", margin: 0 }
+  }, heading), React.createElement("p", {
+    style: { font: "400 13px/1.45 var(--font-ui)", color: "#C9C5BD", margin: "14px 0 26px" }
+  }, sub), React.createElement("div", {
+    style: { display: "flex", flexDirection: "column", gap: 16 }
+  }, showSso && React.createElement("button", {
     type: "button",
     onClick: onSso,
-    style: {
-      height: 68,
-      width: "100%",
-      display: "flex",
-      alignItems: "center",
-      justifyContent: "center",
-      gap: 12,
-      background: "#fff",
-      color: "#1B1A17",
-      border: "1px solid #D9D6CF",
-      borderRadius: 4,
-      font: "500 15px/1 var(--font-ui)",
-      cursor: "pointer"
-    }
-  }, /*#__PURE__*/React.createElement(MsLogo, null), ssoLabel), methods === "both" && /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      alignItems: "center",
-      gap: 12,
-      color: "#8C877D",
-      font: "500 12px/1 var(--font-ui)",
-      textTransform: "uppercase",
-      letterSpacing: ".08em"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      flex: 1,
-      height: 1,
-      background: "#2E2C28"
-    }
-  }), "ou", /*#__PURE__*/React.createElement("span", {
-    style: {
-      flex: 1,
-      height: 1,
-      background: "#2E2C28"
-    }
-  })), showPwd && /*#__PURE__*/React.createElement("form", {
-    onSubmit: e => {
+    style: { height: 48, width: "100%", display: "flex", alignItems: "center", justifyContent: "center", gap: 12, background: "#fff", color: "#1B1A17", border: "1px solid #D9D6CF", borderRadius: 4, font: "500 15px/1 var(--font-ui)", cursor: "pointer" }
+  }, React.createElement(MsLogo, null), ssoLabel), methods === "both" && React.createElement("div", {
+    style: { display: "flex", alignItems: "center", gap: 12, color: "#8C877D", font: "500 12px/1 var(--font-ui)", textTransform: "uppercase", letterSpacing: ".08em" }
+  }, React.createElement("span", {
+    style: { flex: 1, height: 1, background: "#2E2C28" }
+  }), "ou", React.createElement("span", {
+    style: { flex: 1, height: 1, background: "#2E2C28" }
+  })), showPwd && React.createElement("form", {
+    onSubmit: (e) => {
       e.preventDefault();
-      if (onSubmit) onSubmit({
-        user: user,
-        password: pass
-      });
+      if (onSubmit)
+        onSubmit({ user, password: pass });
     },
-    style: {
-      display: "flex",
-      flexDirection: "column",
-      gap: 14
-    }
-  }, /*#__PURE__*/React.createElement("label", null, /*#__PURE__*/React.createElement("span", {
+    style: { display: "flex", flexDirection: "column", gap: 14 }
+  }, React.createElement("label", null, React.createElement("span", {
     style: labelS
-  }, "Usu\xE1rio"), /*#__PURE__*/React.createElement("input", {
+  }, emailLabel, " *"), React.createElement("input", {
     style: inputS,
+    type: "email",
     value: user,
-    onChange: e => setUser(e.target.value),
-    autoComplete: "username"
-  })), /*#__PURE__*/React.createElement("label", null, /*#__PURE__*/React.createElement("span", {
+    onChange: (e) => setUser(e.target.value),
+    autoComplete: "username",
+    required: true
+  })), React.createElement("label", null, React.createElement("span", {
     style: labelS
-  }, "Senha"), /*#__PURE__*/React.createElement("input", {
-    style: inputS,
-    type: "password",
+  }, "Senha *"), React.createElement("span", {
+    style: { position: "relative", display: "block" }
+  }, React.createElement("input", {
+    style: Object.assign({}, inputS, { paddingRight: 46 }),
+    type: showPass ? "text" : "password",
     value: pass,
-    onChange: e => setPass(e.target.value),
-    autoComplete: "current-password"
-  })), /*#__PURE__*/React.createElement("div", {
-    style: {
-      display: "flex",
-      justifyContent: "flex-end"
-    }
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "#",
-    onClick: e => {
-      e.preventDefault();
-      if (onForgot) onForgot();
-    },
-    style: {
-      color: "#9DB8EC",
-      font: "500 13px/1 var(--font-ui)",
-      textDecoration: "none"
-    }
-  }, forgotLabel)), /*#__PURE__*/React.createElement("button", {
+    onChange: (e) => setPass(e.target.value),
+    autoComplete: "current-password",
+    required: true
+  }), React.createElement("button", {
+    type: "button",
+    className: "fp-login-eye",
+    onClick: () => setShowPass(!showPass),
+    "aria-label": showPass ? "Ocultar senha" : "Mostrar senha",
+    "aria-pressed": showPass
+  }, eye(showPass)))), React.createElement("button", {
     type: "submit",
-    style: {
-      height: 52,
-      width: "100%",
-      background: "var(--primary)",
-      color: "#fff",
-      border: 0,
-      borderRadius: 4,
-      font: "600 15px/1 var(--font-ui)",
-      cursor: "pointer"
-    }
-  }, "Entrar"))), note && /*#__PURE__*/React.createElement("p", {
-    style: {
-      font: "400 12px/1.4 var(--font-ui)",
-      color: "#C9C5BD",
-      margin: "72px 0 0"
-    }
-  }, note))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "relative",
-      overflow: "hidden",
-      background: bg
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      position: "absolute",
-      left: 0,
-      top: "25%",
-      display: "flex",
-      alignItems: "flex-start"
-    }
-  }, open && /*#__PURE__*/React.createElement("div", {
-    style: {
-      width: 400,
-      height: 400,
-      boxSizing: "border-box",
-      background: "#fff",
-      borderRadius: "0 0 12px 0",
-      padding: "24px 22px",
-      color: "#1B1A17",
-      overflowY: "auto"
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    style: {
-      font: "400 17px/1.2 var(--font-ui)",
-      marginBottom: 14
-    }
-  }, "Release notes", release ? " — Build " + release : ""), releaseNotes.map((s, i) => /*#__PURE__*/React.createElement("details", {
+    style: { height: 48, width: "100%", background: "var(--primary)", color: "#fff", border: 0, borderRadius: 4, font: "600 15px/1 var(--font-ui)", cursor: "pointer", marginTop: 4 }
+  }, "Entrar"), recoveryAvailable ? React.createElement("a", {
+    href: "#",
+    onClick: (e) => {
+      e.preventDefault();
+      if (onForgot)
+        onForgot();
+    },
+    style: { alignSelf: "center", color: "#9DB8EC", font: "500 13px/1 var(--font-ui)", textDecoration: "none" }
+  }, forgotLabel) : React.createElement("p", {
+    role: "note",
+    style: { margin: 0, font: "400 12.5px/1.45 var(--font-ui)", color: "#C9C5BD", textAlign: "center" }
+  }, recoveryUnavailableText))), note && React.createElement("p", {
+    style: { font: "400 12px/1.4 var(--font-ui)", color: "#C9C5BD", margin: "40px 0 0" }
+  }, note), release && React.createElement("p", {
+    style: { font: "400 11px/1 var(--font-mono)", color: "#8C877D", margin: "32px 0 0" }
+  }, "Build ", release))), React.createElement("div", {
+    className: "fp-login-image",
+    style: imageSrc ? { backgroundImage: 'url("' + imageSrc + '")' } : undefined
+  }, (environment || onToggleTheme) && React.createElement("div", {
+    className: "fp-login-tools"
+  }, onToggleTheme && React.createElement("button", {
+    type: "button",
+    className: "fp-login-theme",
+    onClick: onToggleTheme,
+    "aria-label": theme === "dark" ? "Mudar para o modo claro" : "Mudar para o modo escuro"
+  }, sunMoon), environment && React.createElement("span", {
+    className: "fp-login-env"
+  }, environment)), React.createElement("div", {
+    className: "fp-login-tab"
+  }, open && React.createElement("div", {
+    className: "fp-login-notes",
+    role: "dialog",
+    "aria-label": "Notas de versão"
+  }, React.createElement("div", {
+    style: { display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 12, marginBottom: 12 }
+  }, React.createElement("span", {
+    style: { font: "600 15px/1.2 var(--font-ui)" }
+  }, "Release notes"), release && React.createElement("span", {
+    style: { font: "400 11px/1 var(--font-mono)", color: "#756F63" }
+  }, release)), releaseNotes.map((s, i) => React.createElement("details", {
     key: i,
-    style: {
-      borderLeft: "2px solid #E6E8EE",
-      padding: "4px 8px",
-      font: "400 14px/1.5 var(--font-ui)"
-    }
-  }, /*#__PURE__*/React.createElement("summary", {
-    style: {
-      cursor: "pointer"
-    }
-  }, s.title), s.items && s.items.length > 0 && /*#__PURE__*/React.createElement("ul", {
-    style: {
-      margin: "6px 0 4px",
-      paddingLeft: 20,
-      color: "#4A4740"
-    }
-  }, s.items.map((it, j) => /*#__PURE__*/React.createElement("li", {
+    style: { borderLeft: "2px solid #E6E8EE", padding: "4px 8px", font: "400 14px/1.5 var(--font-ui)" }
+  }, React.createElement("summary", {
+    style: { cursor: "pointer" }
+  }, s.title), s.items && s.items.length > 0 && React.createElement("ul", {
+    style: { margin: "6px 0 4px", paddingLeft: 20, color: "#4A4740" }
+  }, s.items.map((it, j) => React.createElement("li", {
     key: j
-  }, it)))))), /*#__PURE__*/React.createElement("button", {
+  }, it)))))), React.createElement("button", {
     type: "button",
     onClick: () => setOpen(!open),
     "aria-expanded": open,
     "aria-label": "Release notes",
-    style: {
-      width: 40,
-      height: 400,
-      flex: "0 0 auto",
-      display: "flex",
-      flexDirection: "column",
-      alignItems: "center",
-      gap: 14,
-      padding: "74px 0 0",
-      background: "#fff",
-      border: open ? 0 : "2px solid var(--primary)",
-      borderLeft: 0,
-      borderRadius: "0 10px 10px 0",
-      color: "var(--primary)",
-      cursor: "pointer",
-      boxSizing: "border-box"
-    }
-  }, /*#__PURE__*/React.createElement(Chevron, {
-    open: open
-  }), /*#__PURE__*/React.createElement("span", {
-    style: {
-      writingMode: "vertical-rl",
-      transform: "rotate(180deg)",
-      font: "400 17px/1 var(--font-ui)",
-      whiteSpace: "nowrap"
-    }
+    style: { width: 42, height: 360, flex: "0 0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: 14, padding: "74px 0 0", background: "#fff", border: open ? 0 : "2px solid var(--primary)", borderLeft: 0, borderRadius: "0 10px 10px 0", color: "var(--primary)", cursor: "pointer", boxSizing: "border-box" }
+  }, React.createElement(Chevron, {
+    open
+  }), React.createElement("span", {
+    style: { writingMode: "vertical-rl", transform: "rotate(180deg)", font: "500 14px/1 var(--font-ui)", whiteSpace: "nowrap" }
   }, release ? release + " " : "", "Release notes")))));
 }
 Object.assign(__ds_scope, { LoginScreen });
@@ -1307,14 +1178,9 @@ Object.assign(__ds_scope, { Lightbox });
 
 // components/navigation/Sidebar.jsx
 try { (() => {
-/**
- * Application sidebar — dark warm-near-black chrome with brand lockup,
- * grouped nav, and a user footer. `groups` is [{ label, items:[{ id,
- * label, icon?, badge?, hot?, children? }] }]; items with `children` are
- * expandable/collapsible parents (e.g. "Configurações" → Cadastros, Acessos).
- */
 function Sidebar({
   brandWord = "FINPEC",
+  brandSub = "",
   logoSrc = "",
   groups = [],
   activeId = null,
@@ -1322,25 +1188,41 @@ function Sidebar({
   user = null,
   collapsed = false,
   onToggleCollapse,
-  variant = "dark",
+  variant = "auto",
   theme = null,
   onToggleTheme,
   onLogout,
   showClock = true,
+  showTime = false,
+  timeZone = "America/Sao_Paulo",
   release = null,
+  drawerOpen = false,
+  onCloseDrawer,
   className = ""
 }) {
-  const [now, setNow] = React.useState(() => new Date());
+  const [now, setNow] = React.useState(() => new Date);
   React.useEffect(() => {
-    if (!showClock) return;
-    const t = setInterval(() => setNow(new Date()), 30000);
+    if (!showClock)
+      return;
+    const t = setInterval(() => setNow(new Date), 30000);
     return () => clearInterval(t);
   }, [showClock]);
+  const parts = (() => {
+    try {
+      const f = new Intl.DateTimeFormat("pt-BR", { timeZone, day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+      const g = (t) => (f.find((x) => x.type === t) || {}).value;
+      return { d: +g("day"), m: +g("month"), y: g("year"), hh: g("hour"), mm: g("minute") };
+    } catch (e) {
+      return { d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear(), hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0") };
+    }
+  })();
   const months = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
-  const dateStr = now.getDate() + " de " + months[now.getMonth()] + " de " + now.getFullYear();
-  const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  const dateStr = parts.d + " de " + months[parts.m - 1] + " de " + parts.y;
+  const shortDate = String(parts.d).padStart(2, "0") + "/" + String(parts.m).padStart(2, "0");
+  const timeStr = parts.hh + ":" + parts.mm;
   const isDark = theme === "dark";
-  const ico = d => /*#__PURE__*/React.createElement("svg", {
+  const tone = variant === "auto" ? isDark ? "appdark" : "light" : variant;
+  const ico = (d) => React.createElement("svg", {
     width: "18",
     height: "18",
     viewBox: "0 0 24 24",
@@ -1349,38 +1231,39 @@ function Sidebar({
     strokeWidth: "1.9",
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    dangerouslySetInnerHTML: {
-      __html: d
-    }
+    dangerouslySetInnerHTML: { __html: d }
   });
   const sun = ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>');
   const moon = ico('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>');
   const logout = ico('<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>');
   const hasFoot = user || onToggleTheme || showClock || release || onLogout;
-  const containsActive = it => !!(it.children && it.children.some(c => c.id === activeId || containsActive(c)));
+  const containsActive = (it) => !!(it.children && it.children.some((c) => c.id === activeId || containsActive(c)));
   const [expanded, setExpanded] = React.useState(() => {
     const s = {};
-    const walk = list => list.forEach(it => {
+    const walk = (list) => list.forEach((it) => {
       if (it.children) {
-        if (it.defaultExpanded || containsActive(it)) s[it.id] = true;
+        if (it.defaultExpanded || containsActive(it))
+          s[it.id] = true;
         walk(it.children);
       }
     });
-    groups.forEach(g => walk(g.items || []));
+    groups.forEach((g) => walk(g.items || []));
     return s;
   });
   React.useEffect(() => {
     const add = {};
-    const walk = list => list.forEach(it => {
+    const walk = (list) => list.forEach((it) => {
       if (it.children) {
-        if (containsActive(it)) add[it.id] = true;
+        if (containsActive(it))
+          add[it.id] = true;
         walk(it.children);
       }
     });
-    groups.forEach(g => walk(g.items || []));
-    if (Object.keys(add).length) setExpanded(s => Object.assign({}, s, add));
+    groups.forEach((g) => walk(g.items || []));
+    if (Object.keys(add).length)
+      setExpanded((s) => Object.assign({}, s, add));
   }, [activeId]);
-  const chev = open => /*#__PURE__*/React.createElement("svg", {
+  const chev = (open) => React.createElement("svg", {
     className: "ni-chev",
     width: "14",
     height: "14",
@@ -1390,78 +1273,84 @@ function Sidebar({
     strokeWidth: "2.2",
     strokeLinecap: "round",
     strokeLinejoin: "round",
-    style: {
-      transform: open ? "rotate(90deg)" : "none"
-    }
-  }, /*#__PURE__*/React.createElement("path", {
+    style: { transform: open ? "rotate(90deg)" : "none" }
+  }, React.createElement("path", {
     d: "m9 6 6 6-6 6"
   }));
   const renderItem = (it, depth) => {
     const hasKids = !!(it.children && it.children.length);
     const open = !!expanded[it.id];
     const tone = it.tone || (it.hot ? "hot" : "");
+    const dis = !!it.disabled;
     const parentActive = hasKids && containsActive(it);
-    const row = /*#__PURE__*/React.createElement("button", {
+    const row = React.createElement("button", {
       key: it.id,
-      className: ["fp-nav-item", depth > 0 ? "sub" : "", it.id === activeId ? "active" : "", parentActive ? "has-active" : ""].filter(Boolean).join(" "),
-      style: depth > 1 ? {
-        paddingLeft: 12 + 32 + (depth - 1) * 14
-      } : undefined,
+      className: ["fp-nav-item", depth > 0 ? "sub" : "", it.id === activeId ? "active" : "", parentActive ? "has-active" : "", dis ? "disabled" : ""].filter(Boolean).join(" "),
+      style: depth > 0 && !collapsed ? { paddingLeft: 12 + depth * 32 } : undefined,
+      disabled: dis,
+      "aria-disabled": dis || undefined,
+      "aria-label": collapsed && typeof it.label === "string" ? it.label : undefined,
       onClick: () => {
+        if (dis)
+          return;
         if (hasKids) {
           if (collapsed && onToggleCollapse) {
             onToggleCollapse();
-            setExpanded(s => Object.assign({}, s, {
-              [it.id]: true
-            }));
-          } else setExpanded(s => Object.assign({}, s, {
-            [it.id]: !open
-          }));
-        } else if (onNavigate) onNavigate(it.id);
+            setExpanded((s) => Object.assign({}, s, { [it.id]: true }));
+          } else
+            setExpanded((s) => Object.assign({}, s, { [it.id]: !open }));
+        } else if (onNavigate)
+          onNavigate(it.id);
       },
       "aria-expanded": hasKids ? open : undefined,
       title: collapsed ? typeof it.label === "string" ? it.label : undefined : undefined
-    }, depth === 0 && it.icon && /*#__PURE__*/React.createElement("span", {
+    }, it.icon && React.createElement("span", {
       className: "ni-icon"
-    }, it.icon), /*#__PURE__*/React.createElement("span", {
+    }, it.icon), React.createElement("span", {
       className: "ni-label"
-    }, it.label), it.badge != null && /*#__PURE__*/React.createElement("span", {
+    }, it.label), it.badge != null && React.createElement("span", {
       className: ["fp-nav-badge", tone].filter(Boolean).join(" ")
-    }, it.badge), (it.badge != null || it.dot || it.hot || parentActive) && depth === 0 && /*#__PURE__*/React.createElement("span", {
+    }, it.badge), (it.badge != null || it.dot || it.hot || parentActive) && depth === 0 && React.createElement("span", {
       className: ["fp-nav-cdot", tone || (parentActive ? "info" : "")].filter(Boolean).join(" ")
-    }), it.badge == null && (it.dot || it.hot) && /*#__PURE__*/React.createElement("span", {
+    }), it.badge == null && (it.dot || it.hot) && React.createElement("span", {
       className: ["fp-nav-dot", tone].filter(Boolean).join(" ")
     }), hasKids && chev(open));
-    if (!hasKids) return row;
-    return /*#__PURE__*/React.createElement("div", {
+    if (!hasKids)
+      return row;
+    return React.createElement("div", {
       className: "fp-nav-tree",
       key: it.id
-    }, row, open && !collapsed && /*#__PURE__*/React.createElement("div", {
+    }, row, open && !collapsed && React.createElement("div", {
       className: "fp-nav-sub"
-    }, it.children.map(c => renderItem(c, depth + 1))));
+    }, it.children.map((c) => renderItem(c, depth + 1))));
   };
-  return /*#__PURE__*/React.createElement("aside", {
-    className: ["fp-sidebar", collapsed ? "collapsed" : "", variant === "light" ? "light" : variant === "white" ? "white" : "", className].filter(Boolean).join(" ")
-  }, /*#__PURE__*/React.createElement("div", {
+  return React.createElement(React.Fragment, null, drawerOpen && onCloseDrawer && React.createElement("button", {
+    className: "fp-side-scrim",
+    "aria-label": "Fechar menu",
+    onClick: onCloseDrawer
+  }), React.createElement("aside", {
+    className: ["fp-sidebar", collapsed ? "collapsed" : "", tone === "light" || tone === "white" || tone === "appdark" ? tone : "", drawerOpen ? "open" : "", className].filter(Boolean).join(" ")
+  }, React.createElement("div", {
     className: "fp-side-brand"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, React.createElement("div", {
     className: "fp-side-lockup"
-  }, logoSrc ? /*#__PURE__*/React.createElement("img", {
+  }, logoSrc ? React.createElement("img", {
+    className: "fp-side-mark",
     src: logoSrc,
-    alt: "",
-    style: {
-      height: 30,
-      width: "auto"
-    }
-  }) : null, /*#__PURE__*/React.createElement("span", {
+    alt: ""
+  }) : null, React.createElement("span", {
+    className: "fp-side-names"
+  }, React.createElement("span", {
     className: "fp-brand-word"
-  }, brandWord)), onToggleCollapse && /*#__PURE__*/React.createElement("button", {
+  }, brandWord), brandSub && React.createElement("span", {
+    className: "fp-brand-sub"
+  }, brandSub))), onToggleCollapse && React.createElement("button", {
     className: "fp-side-toggle",
     onClick: onToggleCollapse,
     "aria-label": collapsed ? "Expandir menu" : "Recolher menu",
     "aria-expanded": !collapsed,
     title: collapsed ? "Expandir menu" : "Recolher menu"
-  }, /*#__PURE__*/React.createElement("svg", {
+  }, React.createElement("svg", {
     width: "18",
     height: "18",
     viewBox: "0 0 24 24",
@@ -1470,54 +1359,54 @@ function Sidebar({
     strokeWidth: "2",
     strokeLinecap: "round",
     strokeLinejoin: "round"
-  }, /*#__PURE__*/React.createElement("path", {
+  }, React.createElement("path", {
     d: "M3 6h18M3 12h18M3 18h18"
-  })))), /*#__PURE__*/React.createElement("nav", {
+  })))), React.createElement("nav", {
     className: "fp-side-scroll"
-  }, groups.map((g, gi) => /*#__PURE__*/React.createElement("div", {
+  }, groups.map((g, gi) => React.createElement("div", {
     className: "fp-nav-group",
     key: gi
-  }, g.label && /*#__PURE__*/React.createElement("div", {
+  }, g.label && React.createElement("div", {
     className: "fp-nav-group-label"
-  }, g.label), g.items.map(it => renderItem(it, 0))))), hasFoot && /*#__PURE__*/React.createElement("div", {
+  }, g.label), g.items.map((it) => renderItem(it, 0))))), hasFoot && React.createElement("div", {
     className: "fp-side-foot"
-  }, (onToggleTheme || showClock) && /*#__PURE__*/React.createElement("div", {
+  }, (onToggleTheme || showClock) && React.createElement("div", {
     className: "fp-sf-row"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, React.createElement("div", {
     className: "fp-sf-actions"
-  }, onToggleTheme && /*#__PURE__*/React.createElement("button", {
+  }, onToggleTheme && React.createElement("button", {
     className: "fp-sf-btn",
     onClick: onToggleTheme,
     "aria-label": isDark ? "Mudar para modo claro" : "Mudar para modo escuro",
     title: isDark ? "Modo claro" : "Modo escuro"
-  }, isDark ? moon : sun)), showClock && /*#__PURE__*/React.createElement("div", {
+  }, isDark ? moon : sun)), showClock && React.createElement("div", {
     className: "fp-sf-clock",
-    title: dateStr + " · " + timeStr
-  }, /*#__PURE__*/React.createElement("span", null, dateStr), /*#__PURE__*/React.createElement("span", {
+    title: dateStr + (showTime ? " · " + timeStr : "")
+  }, React.createElement("span", {
+    className: "fp-sf-date"
+  }, dateStr), React.createElement("span", {
+    className: "fp-sf-short"
+  }, shortDate), showTime && React.createElement("span", {
     className: "fp-sf-time"
-  }, timeStr))), user && /*#__PURE__*/React.createElement("div", {
+  }, timeStr))), user && React.createElement("div", {
     className: "fp-side-user"
-  }, /*#__PURE__*/React.createElement("span", {
+  }, React.createElement("span", {
     className: "fp-avatar fp-sf-avatar"
-  }, user.initials), /*#__PURE__*/React.createElement("div", {
+  }, user.initials), React.createElement("div", {
     className: "fp-su-meta",
-    style: {
-      overflow: "hidden",
-      flex: 1,
-      minWidth: 0
-    }
-  }, /*#__PURE__*/React.createElement("div", {
+    style: { overflow: "hidden", flex: 1, minWidth: 0 }
+  }, React.createElement("div", {
     className: "fp-su-name"
-  }, user.name), /*#__PURE__*/React.createElement("div", {
+  }, user.name), React.createElement("div", {
     className: "fp-su-role"
-  }, user.role)), onLogout && /*#__PURE__*/React.createElement("button", {
+  }, user.role)), onLogout && React.createElement("button", {
     className: "fp-sf-btn fp-sf-logout",
     onClick: onLogout,
     "aria-label": "Sair",
     title: "Sair"
-  }, logout)), release && /*#__PURE__*/React.createElement("div", {
+  }, logout)), release && React.createElement("div", {
     className: "fp-sf-release"
-  }, release)));
+  }, release))));
 }
 Object.assign(__ds_scope, { Sidebar });
 })(); } catch (e) { __ds_ns.__errors.push({ path: "components/navigation/Sidebar.jsx", error: String((e && e.message) || e) }); }

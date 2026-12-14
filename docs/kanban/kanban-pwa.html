@@ -1,0 +1,210 @@
+<!-- Visual de referência. Abra com o repositório servido localmente: usa ../../styles.css. -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<link rel="stylesheet" href="../../styles.css">
+<meta charset="utf-8">
+<style>
+html,body{margin:0;background:var(--bg);font:400 14px/1.45 var(--font-ui);color:var(--ink)}
+.stage{display:flex;gap:28px;justify-content:center;align-items:flex-start;padding:16px 20px}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px}
+.cap{font:600 12px/1 var(--font-ui);color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.phone{width:390px;height:780px;border-radius:44px;background:var(--surface);box-shadow:0 0 0 10px #1B1A17,var(--shadow-lg);position:relative;overflow:hidden;display:flex;flex-direction:column}
+.sb{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font:600 14px/1 var(--font-ui)}
+.bar{display:flex;align-items:center;gap:12px;padding:6px 16px 10px}
+.bar h1{font:600 24px/1.15 var(--font-display);margin:0;flex:1;letter-spacing:-.01em}
+.ib{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink-2);background:transparent;border:0}
+.av{width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font:600 12px/1 var(--font-ui)}
+.seg{display:flex;margin:0 16px 12px;background:var(--surface-2);border-radius:10px;padding:3px}
+.seg span{flex:1;text-align:center;padding:8px 0;border-radius:8px;font:500 13px/1 var(--font-ui);color:var(--muted)}
+.seg .on{background:var(--surface);color:var(--ink);box-shadow:var(--shadow-sm)}
+.off{margin:0 16px 10px;display:flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--surface-2);font-size:12px;color:var(--ink-2)}
+.off i{width:8px;height:8px;border-radius:50%;background:var(--warn,#C98A1B);flex:none}
+.scroll{flex:1;overflow:hidden;padding:0 16px}
+.grp{font:600 11px/1 var(--font-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin:14px 4px 8px}
+.list{background:var(--surface-2);border-radius:14px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:52px;border-bottom:1px solid var(--border)}
+.row:last-child{border-bottom:0}
+.row .n{flex:1;font:500 15px/1.2 var(--font-ui)}
+.row .c{font:600 13px/1 var(--font-mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.row .c.hot{color:#fff;background:var(--accent);border-radius:999px;padding:4px 8px}
+.chev{color:var(--faint)}
+.tabs{height:84px;flex:none;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 8px 26px;background:var(--surface)}
+.tab{display:flex;flex-direction:column;align-items:center;gap:4px;font:500 11px/1 var(--font-ui);color:var(--muted);width:72px;position:relative}
+.tab.on{color:var(--primary)}
+.tab b{position:absolute;top:-4px;right:14px;min-width:16px;height:16px;border-radius:8px;background:var(--accent);color:#fff;font:600 10px/16px var(--font-ui);text-align:center}
+.back{display:flex;align-items:center;gap:2px;color:var(--primary);font:500 15px/1 var(--font-ui);padding:4px 10px 0}
+.sub{font:400 13px/1.3 var(--font-ui);color:var(--muted);margin:-4px 16px 10px}
+.chips{display:flex;gap:8px;padding:0 16px 12px;overflow:hidden}
+.chip{flex:none;padding:7px 12px;border-radius:999px;border:1px solid var(--border-strong);font:500 12.5px/1 var(--font-ui);color:var(--ink-2);background:var(--surface)}
+.chip.on{background:var(--primary-soft);border-color:transparent;color:var(--primary-ink)}
+.q{display:flex;justify-content:space-between;align-items:baseline;margin:12px 4px 8px;font:600 12px/1 var(--font-ui);color:var(--ink-2)}
+.q span{font-family:var(--font-mono);color:var(--muted);font-weight:500}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:10px;box-shadow:var(--shadow-sm);position:relative}
+.card .t{display:flex;gap:8px;align-items:flex-start;font:600 15px/1.3 var(--font-ui)}
+.dot{width:8px;height:8px;border-radius:50%;margin-top:6px;flex:none}
+.card p{margin:6px 0 10px;color:var(--muted);font-size:13px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--ink-2)}
+.pill{font:600 11px/1 var(--font-ui);padding:4px 7px;border-radius:6px}
+.p0{background:#FBE3DF;color:#9B2C1F}.p1{background:#FCEFD6;color:#8A5A0B}
+.age{font:500 11px/1 var(--font-mono);padding:4px 7px;border-radius:6px;background:var(--surface-2);color:var(--ink-2)}
+.age.paused{color:var(--muted)}
+.who{margin-left:auto;color:var(--muted)}
+.swipe{position:absolute;inset:0;border-radius:14px;overflow:hidden;pointer-events:none}
+.fab{position:absolute;right:18px;bottom:102px;height:52px;padding:0 20px 0 16px;border-radius:26px;background:var(--primary);color:#fff;display:flex;align-items:center;gap:8px;font:600 15px/1 var(--font-ui);box-shadow:var(--shadow-lg)}
+.scrim{position:absolute;inset:0;background:rgba(24,22,18,.42)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:var(--surface);border-radius:20px 20px 0 0;padding:8px 18px 30px;box-shadow:var(--shadow-lg)}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--border-strong);margin:0 auto 14px}
+.sheet h2{font:600 19px/1.25 var(--font-display);margin:0 0 4px}
+.steps{display:flex;gap:4px;margin:12px 0 4px}.steps i{flex:1;height:4px;border-radius:2px;background:var(--border)}.steps i.d{background:var(--primary)}
+.kv{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;font-size:13px;margin:12px 0 16px}.kv dt{color:var(--muted)}.kv dd{margin:0}
+.acts{display:flex;flex-direction:column;gap:8px}
+.btn{height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 15px/1 var(--font-ui);border:1px solid var(--border-strong);color:var(--ink);background:var(--surface)}
+.btn.pri{background:var(--primary);border-color:var(--primary);color:#fff}
+.dest{background:var(--surface-2);border-radius:14px;overflow:hidden;margin-top:12px}
+.dest .row{min-height:46px}
+.dest .row.dis .n{color:var(--faint)}
+.note{font-size:11.5px;color:var(--muted);margin-top:10px}
+
+.ctop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qpos{font:400 11px/1.5 var(--font-mono);color:var(--muted)}
+.farol{display:inline-flex;align-items:center;gap:5px;font:600 11px/1 var(--font-ui);padding:4px 8px;border-radius:999px}
+.farol::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.f-red{background:#FBE3DF;color:#9B2C1F}.f-dark{background:#7A1E14;color:#fff}.f-yel{background:#FCEFD6;color:#8A5A0B}.f-grn{background:#DDF1E5;color:#1E6B43}
+.card h3{font:600 14px/1.3 var(--font-ui);margin:0}
+.subj{margin:8px 0;padding:8px 12px;border-radius:7px;background:var(--surface-2);font:500 13.5px/1.45 var(--font-ui);color:var(--ink)}
+.subj span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ppl{font-size:12px;color:var(--muted)}
+.facts{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px;font-size:12px;color:var(--ink-2)}
+.facts b{font-weight:600}
+.pchip{font:600 11px/1 var(--font-mono);padding:4px 6px;border-radius:5px;background:#1B1A17;color:#fff}
+.deleg{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font:600 11px/1 var(--font-ui);padding:4px 7px;border-radius:6px;background:var(--primary-soft);color:var(--primary-ink)}
+.cat{margin-top:6px;font-size:12px;color:var(--muted)}
+.tl{display:flex;justify-content:space-between;margin:12px 0 6px;position:relative}
+.tl::before{content:"";position:absolute;left:14px;right:14px;top:9px;height:2px;background:var(--border)}
+.tl div{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:4px;width:25%;text-align:center;font-size:10.5px;color:var(--muted);line-height:1.25}
+.tl i{width:20px;height:20px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;font:600 10px/1 var(--font-ui);font-style:normal}
+.tl i.cur{background:var(--surface);color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
+.tl i.no{background:var(--surface);box-shadow:inset 0 0 0 2px var(--border-strong)}
+.tl .cur+span{color:var(--primary);font-weight:600}
+.lim{max-width:1240px;margin:2px auto 0;font-size:12px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="stage">
+
+<!-- 1 · Início: etapas como lista -->
+<div class="col"><div class="cap">1 · Início</div>
+<div class="phone">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="bar"><h1>Demandas</h1>
+    <button class="ib" aria-label="Buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+    <span class="av">JK</span></div>
+  <div class="seg"><span class="on">Minhas</span><span>Todas</span><span>Delegadas</span></div>
+  <div class="off"><i></i>Sem conexão · dados de 13/12 às 22:40. Ações ficam bloqueadas.</div>
+  <div class="scroll">
+    <div class="grp">Precisam de você</div>
+    <div class="list">
+      <div class="row"><span class="n">Aguardando aprovação CEO</span><span class="c hot">3</span><span class="chev">›</span></div>
+      <div class="row"><span class="n">Aguardando terceiros</span><span class="c">6</span><span class="chev">›</span></div>
+    </div>
+    <div class="grp">Em curso</div>
+    <div class="list">
+      <div class="row"><span class="n">Aprovada / Pendente</span><span class="c">7</span><span class="chev">›</span></div>
+      <div class="row"><span class="n">Em andamento</span><span class="c">12</span><span class="chev">›</span></div>
+      <div class="row"><span class="n">Stand By</span><span class="c">1</span><span class="chev">›</span></div>
+    </div>
+    <div class="grp">Encerradas</div>
+    <div class="list">
+      <div class="row"><span class="n">Concluída</span><span class="c">48</span><span class="chev">›</span></div>
+      <div class="row"><span class="n">Recusada</span><span class="c">4</span><span class="chev">›</span></div>
+      <div class="row"><span class="n">Cancelada pelo CEO</span><span class="c">0</span><span class="chev">›</span></div>
+    </div>
+  </div>
+  <div class="tabs">
+    <div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>Demandas</div>
+    <div class="tab"><b>3</b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Avisos</div>
+    <div class="tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</div>
+  </div>
+</div></div>
+
+<!-- 2 · Etapa: lista de cartões -->
+<div class="col"><div class="cap">2 · Etapa aberta</div>
+<div class="phone">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="back">‹ Demandas</div>
+  <div class="bar" style="padding-top:2px"><h1>Aguardando terceiros</h1></div>
+  <div class="sub">6 demandas · puxe para atualizar</div>
+  <div class="chips"><span class="chip on">P0 · 4</span><span class="chip">P1 · 1</span><span class="chip">Delegadas · 1</span><span class="chip">Diretoria</span></div>
+  <div class="scroll">
+    <div class="q">Fila P0 <span>4 na fila</span></div>
+    <div class="card">
+      <div class="ctop"><span class="qpos">1º na fila</span><span class="farol f-red">Vermelho</span></div>
+      <h3>Contrato com parceiro de confinamento</h3>
+      <div class="subj"><span>Elaboração de minuta de contrato com parceiro para engorda de gado em confinamento, com retorno da contraparte pendente.</span></div>
+      <div class="ppl">Jurídico · Ana Ribeiro</div>
+      <div class="facts"><span><b>Prioridade:</b> <span class="pchip">P0</span></span><span><b>Aging da diretoria:</b> 41 dias (pausado)</span></div>
+    </div>
+    <div class="card">
+      <div class="ctop"><span class="qpos">2º na fila</span><span class="farol f-yel">Demandante: Amarelo</span></div>
+      <h3>Aditivo de comodato – filial Goiás</h3>
+      <div class="subj"><span>Corrigir área e matrícula no aditivo de comodato da filial, conforme o novo cadastro do imóvel.</span></div>
+      <div class="ppl">Jurídico · Carlos Menezes</div>
+      <div class="facts"><span><b>Prioridade:</b> <span class="pchip">P0</span></span><span><b>Aging do demandante:</b> 9 dias</span></div>
+    </div>
+    <div class="q">Delegadas <span>1</span></div>
+    <div class="card">
+      <div class="ctop"><span class="qpos">1º na fila</span><span class="farol f-grn">Verde</span></div>
+      <h3>Minuta de NDA – fornecedor de dados</h3>
+      <div class="ppl">Jurídico · Ana Ribeiro</div>
+      <span class="deleg"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 21a8 8 0 0 1 13.292-6"/><circle cx="10" cy="8" r="5"/><path d="m16 19 2 2 4-4"/></svg>Delegada · Bruno Costa</span>
+      <div class="cat">Categoria: Contratos (serviços, NDA, bancos etc)</div>
+    </div>
+  </div>
+  <div class="fab"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Nova demanda</div>
+  <div class="tabs">
+    <div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16M15 4v16"/></svg>Demandas</div>
+    <div class="tab"><b>3</b><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Avisos</div>
+    <div class="tab"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Perfil</div>
+  </div>
+</div></div>
+
+<!-- 3 · Detalhe + mover -->
+<div class="col"><div class="cap">3 · Cartão aberto · mover</div>
+<div class="phone">
+  <div class="sb"><span>9:41</span><span>●●● ▮</span></div>
+  <div class="back">‹ Demandas</div>
+  <div class="bar" style="padding-top:2px"><h1>Aguardando terceiros</h1></div>
+  <div class="scroll"><div class="card"><div class="ctop"><span class="qpos">1º na fila</span><span class="farol f-red">Vermelho</span></div><h3>Contrato com parceiro de confinamento</h3></div></div>
+  <div class="scrim"></div>
+  <div class="sheet" style="padding-bottom:26px">
+    <div class="grab"></div>
+    <h2>Contrato com parceiro de confinamento</h2>
+    <div style="font-size:12.5px;color:var(--muted)">Jurídico · solicitante Marcos Teixeira</div>
+    <div style="display:flex;gap:6px;margin-top:8px"><span class="farol" style="background:var(--primary-soft);color:var(--primary-ink)">Aguardando terceiros</span><span class="pchip">P0</span><span class="farol f-red">Vermelho</span></div>
+    <div class="tl">
+      <div><i>✓</i><span>Aprovação CEO<br>01/09</span></div>
+      <div><i>✓</i><span>Aprovada<br>08/09</span></div>
+      <div><i>✓</i><span>Em andamento<br>28/09</span></div>
+      <div><i class="cur">4</i><span>Aguard. terceiros<br>02/12</span></div>
+    </div>
+    <dl class="kv" style="grid-template-columns:128px 1fr;margin:8px 0 12px;font-size:12.5px">
+      <dt>Responsável</dt><dd>Ana Ribeiro</dd>
+      <dt>Aging da diretoria</dt><dd>41 dias (pausado)</dd>
+      <dt>Categoria</dt><dd>Sem categoria</dd>
+      <dt>FES</dt><dd>Não sincronizada com FES</dd>
+    </dl>
+    <div class="acts"><div class="btn" style="height:42px">Ver tudo · Comentar</div></div>
+    <div class="grp" style="margin:12px 2px 6px">Mover para</div>
+    <div class="dest" style="margin-top:0">
+      <div class="row" style="min-height:42px"><span class="n" style="font-size:14px">Em andamento</span><span class="chev">›</span></div>
+      <div class="row" style="min-height:42px"><span class="n" style="font-size:14px">Stand By</span><span class="chev">›</span></div>
+      <div class="row dis" style="min-height:42px"><span class="n" style="font-size:14px">Cancelada pelo CEO</span><span class="c" style="font-family:var(--font-ui);font-weight:500">só CEO</span></div>
+    </div>
+  </div>
+</div></div>
+
+</div>
+<div class="lim">Reprodução estática. Formato copiado do FOD em 14/12/2026 (campos, rótulos, farol, filas, delegação, detalhe); nomes e textos fictícios. Destinos de "Mover para" ilustrativos: vêm da API.</div>
+</body>
+</html>

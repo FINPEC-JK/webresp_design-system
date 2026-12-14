@@ -1,0 +1,94 @@
+<!-- Visual de referência. Abra com o repositório servido localmente: usa ../../styles.css. -->
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="../../styles.css">
+<meta charset="utf-8">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 14px/1.45 var(--font-ui); }
+  .wrap { padding: 20px 24px; display: grid; gap: 14px; }
+  .head { display: flex; align-items: center; gap: 12px; }
+  .head h1 { margin: 0; font: 600 20px/1.3 var(--font-display); }
+  .head .crumb { color: var(--muted); font-size: 13px; }
+  .btn { margin-left: auto; background: var(--primary); color: #fff; border: 0; border-radius: var(--r-sm); height: 36px; padding: 0 16px; font: 600 13px var(--font-ui); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .search { width: 240px; height: 34px; border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: var(--surface); display: flex; align-items: center; padding: 0 10px; color: var(--faint); font-size: 13px; }
+  .f { height: 34px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--r-sm); background: var(--surface); font-size: 13px; color: var(--ink-2); }
+  .f.ghost { border-color: transparent; background: transparent; color: var(--primary); font-weight: 600; }
+  .summary { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+  .count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .stages { display: flex; gap: 6px; }
+  .st { display: inline-flex; gap: 6px; align-items: center; height: 28px; padding: 0 10px; border-radius: var(--r-pill); background: var(--surface); border: 1px solid var(--border); font-size: 12px; color: var(--ink-2); white-space: nowrap; }
+  .st b { font: 600 11px var(--font-mono); color: var(--muted); }
+  .st.on { background: var(--primary-soft); border-color: var(--primary-soft); color: var(--primary-ink); }
+  .st.on b { color: var(--primary-ink); }
+  .board { display: flex; gap: var(--sp-3); align-items: flex-start; overflow: hidden; }
+  .col { flex: 0 0 var(--kanban-col-w); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 10px; display: grid; gap: 8px; }
+  .ch { display: flex; align-items: center; gap: 8px; padding: 2px 4px 4px; }
+  .ch h2 { margin: 0; font: 600 13px var(--font-ui); }
+  .ch .n { font: 600 11px var(--font-mono); background: var(--neutral-soft); color: var(--neutral-ink); border-radius: var(--r-pill); padding: 2px 7px; }
+  .ch .ic { margin-left: auto; display: flex; gap: 4px; color: var(--muted); }
+  .ch .ic span { width: 24px; height: 24px; display: grid; place-items: center; border-radius: 6px; }
+  .q { font: 700 10px/1 var(--font-ui); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 6px 4px 0; display: flex; justify-content: space-between; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); padding: 12px; display: grid; gap: 6px; }
+  .ctop { display: flex; justify-content: space-between; align-items: center; }
+  .qpos { font: 400 11px/1.5 var(--font-mono); color: var(--muted); }
+  .farol { display: inline-flex; align-items: center; gap: 5px; font: 600 10.5px/1 var(--font-ui); padding: 4px 7px; border-radius: var(--r-pill); }
+  .farol::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .f-red { background: var(--danger-soft); color: var(--danger-ink); } .f-yel { background: var(--warn-soft); color: var(--warn-ink); } .f-grn { background: var(--ok-soft); color: var(--ok-ink); } .f-dark { background: #7A1E14; color: #fff; }
+  .card h3 { margin: 0; font: 600 13px/1.3 var(--font-ui); }
+  .subj { margin: 0; padding: 6px 10px; border-radius: 7px; background: var(--surface-2); font: 500 12.5px/1.4 var(--font-ui); color: var(--ink); }
+  .ppl { font-size: 11.5px; color: var(--muted); }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 11.5px; color: var(--ink-2); }
+  .facts b { font-weight: 600; }
+  .pchip { font: 600 10.5px/1 var(--font-mono); padding: 3px 5px; border-radius: 5px; background: #1B1A17; color: #fff; }
+  .stp { font: 600 10.5px/1 var(--font-ui); padding: 3px 7px; border-radius: var(--r-pill); background: var(--primary-soft); color: var(--primary-ink); }
+  .deleg { justify-self: start; display: inline-flex; align-items: center; gap: 4px; font: 600 10.5px/1 var(--font-ui); padding: 4px 7px; border-radius: 6px; background: var(--primary-soft); color: var(--primary-ink); }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 11.5px; color: var(--ink-2); }
+  .pill { font: 600 10.5px/1 var(--font-ui); padding: 4px 7px; border-radius: var(--r-pill); }
+  .p0 { background: var(--danger-soft); color: var(--danger-ink); } .p1 { background: var(--warn-soft); color: var(--warn-ink); }
+  .cat { background: var(--neutral-soft); color: var(--neutral-ink); }
+  .age { font: 500 10.5px var(--font-mono); color: var(--muted); border: 1px solid var(--border); border-radius: 5px; padding: 2px 5px; }
+  .age.paused { color: var(--warn-ink); border-color: var(--warn-soft); background: var(--warn-soft); }
+  .empty { text-align: center; color: var(--muted); font-size: 12.5px; padding: 18px 0; }
+  .collapsed { flex: 0 0 var(--kanban-col-collapsed); background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--r-lg); height: 300px; display: flex; flex-direction: column; align-items: center; gap: 10px; padding-top: 10px; }
+  .collapsed .v { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 12px var(--font-ui); color: var(--ink-2); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><h1>Kanban geral</h1><span class="crumb">On Demand / Kanban geral</span><button class="btn">+ Nova demanda</button></div>
+  <div class="filters">
+    <div class="search">Buscar demandas</div>
+    <span class="f">Status ▾</span><span class="f">Diretoria ▾</span><span class="f">Categoria ▾</span><span class="f">Título ▾</span>
+    <span class="f">☐ Somente delegadas</span><span class="f ghost">Limpar filtros</span><span class="f">Colunas (8/8)</span>
+  </div>
+  <div class="summary">
+    <span class="count">12 de 48 demandas</span>
+    <div class="stages"><span class="st">Aprovação CEO <b>2</b></span><span class="st on">Aprovada / Pendente <b>4</b></span><span class="st">Em andamento <b>3</b></span><span class="st">Aguardando terceiros <b>2</b></span><span class="st">Stand By <b>1</b></span><span class="st">Concluída <b>0</b></span></div>
+  </div>
+  <div class="board">
+    <section class="col">
+      <div class="ch"><h2>Aprovada / Pendente</h2><span class="n">4</span><span class="ic"><span title="Filtrar títulos">⌕</span><span title="Ocultar">⊘</span><span title="Recolher">‹</span></span></div>
+      <div class="q"><span>P0</span><span>2</span></div>
+      <article class="card"><div class="ctop"><span class="qpos">1º na fila</span><span class="farol f-red">Vermelho</span></div><h3>Contrato com parceiro de confinamento</h3><p class="subj">Elaboração de minuta de contrato com parceiro para engorda de gado em confinamento.</p><span class="ppl">Jurídico · Ana Ribeiro</span><div class="facts"><span><b>Prioridade:</b> <span class="pchip">P0</span></span><span><b>Status:</b> <span class="stp">Aprovada / Pendente</span></span></div><div class="facts"><span><b>Aging da diretoria:</b> 82 dias</span></div></article>
+      <article class="card"><div class="ctop"><span class="qpos">2º na fila</span><span class="farol f-yel">Amarelo</span></div><h3>Aditivo de comodato – filial Goiás</h3><p class="subj">Corrigir área e matrícula no aditivo de comodato da filial.</p><span class="ppl">Jurídico · Carlos Menezes</span><div class="facts"><span><b>Prioridade:</b> <span class="pchip">P0</span></span><span><b>Status:</b> <span class="stp">Aprovada / Pendente</span></span></div><div class="facts"><span><b>Aging da diretoria:</b> 12 dias</span></div></article>
+      <div class="q"><span>Delegadas</span><span>1</span></div>
+      <article class="card"><div class="ctop"><span class="qpos">1º na fila</span><span class="farol f-grn">Verde</span></div><h3>Minuta de NDA – fornecedor de dados</h3><span class="ppl">Jurídico · Ana Ribeiro</span><span class="deleg">Delegada</span><span class="ppl">Categoria: Contratos (serviços, NDA, bancos etc) · Responsável: Bruno Costa</span><div class="facts"><span><b>Prioridade:</b> <span class="pchip">P1</span></span><span><b>Status:</b> <span class="stp">Aprovada / Pendente</span></span></div><div class="facts"><span><b>Aging da diretoria:</b> 6 dias</span></div></article>
+    </section>
+    <section class="col">
+      <div class="ch"><h2>Em andamento</h2><span class="n">3</span><span class="ic"><span>⌕</span><span>⊘</span><span>‹</span></span></div>
+      <div class="q"><span>P1</span><span>3</span></div>
+      <article class="card"><div class="ctop"><span class="qpos">1º na fila</span><span class="farol f-dark">Vermelho escuro</span></div><h3>Baixa de garantias em cartório</h3><p class="subj">Registrar a baixa das alienações fiduciárias liquidadas.</p><span class="ppl">Jurídico · Paula Andrade</span><div class="facts"><span><b>Prioridade:</b> <span class="pchip">P1</span></span><span><b>Status:</b> <span class="stp">Em andamento</span></span></div><div class="facts"><span><b>Aging da diretoria:</b> 102 dias</span></div></article>
+      <article class="card"><div class="ctop"><span class="qpos">2º na fila</span><span class="farol f-yel">Demandante: Amarelo</span></div><h3>Ajuste no relatório de garantias</h3><p class="subj">Incluir vencimento e exportação em planilha.</p><span class="ppl">Crédito · Marcos Teixeira</span><div class="facts"><span><b>Prioridade:</b> <span class="pchip">P1</span></span><span><b>Status:</b> <span class="stp">Em andamento</span></span></div><div class="facts"><span><b>Aging do demandante:</b> 9 dias</span></div></article>
+    </section>
+    <section class="col">
+      <div class="ch"><h2>Concluída</h2><span class="n">0</span><span class="ic"><span>⊘</span><span>‹</span></span></div>
+      <div class="empty">Sem demandas</div>
+    </section>
+    <div class="collapsed" title="Stand By (1), recolhida"><span class="ch"><span class="n">1</span></span><span class="v">Stand By</span></div>
+    <div class="collapsed" title="Recusada (0), recolhida"><span class="ch"><span class="n">0</span></span><span class="v">Recusada</span></div>
+  </div>
+</div>
+</body>
+</html>

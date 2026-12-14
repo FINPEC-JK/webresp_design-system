@@ -1,13 +1,17 @@
 import React from "react";
 
 /**
- * Application sidebar — dark warm-near-black chrome with brand lockup,
- * grouped nav, and a user footer. `groups` is [{ label, items:[{ id,
- * label, icon?, badge?, hot?, children? }] }]; items with `children` are
- * expandable/collapsible parents (e.g. "Configurações" → Cadastros, Acessos).
+ * Application sidebar (padrão PMC², dez/2026). Cor ligada ao tema da aplicação
+ * (variant "auto": branco no claro, side-app-dark no escuro), marca com símbolo +
+ * sigla + subtítulo, grupos expansíveis, filhos com ícone próprio, itens
+ * desabilitados, rodapé com tema, data (fuso de São Paulo), usuário e versão.
+ * `groups` is [{ label, items:[{ id, label, icon?, badge?, hot?, disabled?,
+ * children? }] }]; items with `children` are expandable/collapsible parents.
+ * Até 760px vira gaveta (drawerOpen / onCloseDrawer).
  */
 export function Sidebar({
   brandWord = "FINPEC",
+  brandSub = "",
   logoSrc = "",
   groups = [],
   activeId = null,
@@ -15,12 +19,16 @@ export function Sidebar({
   user = null,
   collapsed = false,
   onToggleCollapse,
-  variant = "dark",
+  variant = "auto",
   theme = null,
   onToggleTheme,
   onLogout,
   showClock = true,
+  showTime = false,
+  timeZone = "America/Sao_Paulo",
   release = null,
+  drawerOpen = false,
+  onCloseDrawer,
   className = "",
 }) {
   const [now, setNow] = React.useState(() => new Date());
@@ -29,10 +37,19 @@ export function Sidebar({
     const t = setInterval(() => setNow(new Date()), 30000);
     return () => clearInterval(t);
   }, [showClock]);
+  const parts = (() => {
+    try {
+      const f = new Intl.DateTimeFormat("pt-BR", { timeZone, day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+      const g = (t) => (f.find((x) => x.type === t) || {}).value;
+      return { d: +g("day"), m: +g("month"), y: g("year"), hh: g("hour"), mm: g("minute") };
+    } catch (e) { return { d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear(), hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0") }; }
+  })();
   const months = ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
-  const dateStr = now.getDate() + " de " + months[now.getMonth()] + " de " + now.getFullYear();
-  const timeStr = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+  const dateStr = parts.d + " de " + months[parts.m - 1] + " de " + parts.y;
+  const shortDate = String(parts.d).padStart(2, "0") + "/" + String(parts.m).padStart(2, "0");
+  const timeStr = parts.hh + ":" + parts.mm;
   const isDark = theme === "dark";
+  const tone = variant === "auto" ? (isDark ? "appdark" : "light") : variant;
   const ico = (d) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: d }} />;
   const sun = ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>');
   const moon = ico('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>');
@@ -56,13 +73,18 @@ export function Sidebar({
     const hasKids = !!(it.children && it.children.length);
     const open = !!expanded[it.id];
     const tone = it.tone || (it.hot ? "hot" : "");
+    const dis = !!it.disabled;
     const parentActive = hasKids && containsActive(it);
     const row = (
       <button
         key={it.id}
-        className={["fp-nav-item", depth > 0 ? "sub" : "", it.id === activeId ? "active" : "", parentActive ? "has-active" : ""].filter(Boolean).join(" ")}
-        style={depth > 1 ? { paddingLeft: 12 + 32 + (depth - 1) * 14 } : undefined}
+        className={["fp-nav-item", depth > 0 ? "sub" : "", it.id === activeId ? "active" : "", parentActive ? "has-active" : "", dis ? "disabled" : ""].filter(Boolean).join(" ")}
+        style={depth > 0 && !collapsed ? { paddingLeft: 12 + depth * 32 } : undefined}
+        disabled={dis}
+        aria-disabled={dis || undefined}
+        aria-label={collapsed && typeof it.label === "string" ? it.label : undefined}
         onClick={() => {
+          if (dis) return;
           if (hasKids) {
             if (collapsed && onToggleCollapse) { onToggleCollapse(); setExpanded((s) => Object.assign({}, s, { [it.id]: true })); }
             else setExpanded((s) => Object.assign({}, s, { [it.id]: !open }));
@@ -71,7 +93,7 @@ export function Sidebar({
         aria-expanded={hasKids ? open : undefined}
         title={collapsed ? (typeof it.label === "string" ? it.label : undefined) : undefined}
       >
-        {depth === 0 && it.icon && <span className="ni-icon">{it.icon}</span>}
+        {it.icon && <span className="ni-icon">{it.icon}</span>}
         <span className="ni-label">{it.label}</span>
         {it.badge != null && <span className={["fp-nav-badge", tone].filter(Boolean).join(" ")}>{it.badge}</span>}
         {(it.badge != null || it.dot || it.hot || parentActive) && depth === 0 && (
@@ -90,11 +112,16 @@ export function Sidebar({
     );
   };
   return (
-    <aside className={["fp-sidebar", collapsed ? "collapsed" : "", variant === "light" ? "light" : variant === "white" ? "white" : "", className].filter(Boolean).join(" ")}>
+    <>
+    {drawerOpen && onCloseDrawer && <button className="fp-side-scrim" aria-label="Fechar menu" onClick={onCloseDrawer} />}
+    <aside className={["fp-sidebar", collapsed ? "collapsed" : "", tone === "light" || tone === "white" || tone === "appdark" ? tone : "", drawerOpen ? "open" : "", className].filter(Boolean).join(" ")}>
       <div className="fp-side-brand">
         <div className="fp-side-lockup">
-          {logoSrc ? <img src={logoSrc} alt="" style={{ height: 30, width: "auto" }} /> : null}
-          <span className="fp-brand-word">{brandWord}</span>
+          {logoSrc ? <img className="fp-side-mark" src={logoSrc} alt="" /> : null}
+          <span className="fp-side-names">
+            <span className="fp-brand-word">{brandWord}</span>
+            {brandSub && <span className="fp-brand-sub">{brandSub}</span>}
+          </span>
         </div>
         {onToggleCollapse && (
           <button
@@ -132,8 +159,8 @@ export function Sidebar({
               )}
               </div>
               {showClock && (
-                <div className="fp-sf-clock" title={dateStr + " · " + timeStr}>
-                  <span>{dateStr}</span><span className="fp-sf-time">{timeStr}</span>
+                <div className="fp-sf-clock" title={dateStr + (showTime ? " · " + timeStr : "")}>
+                  <span className="fp-sf-date">{dateStr}</span><span className="fp-sf-short">{shortDate}</span>{showTime && <span className="fp-sf-time">{timeStr}</span>}
                 </div>
               )}
             </div>
@@ -154,5 +181,6 @@ export function Sidebar({
         </div>
       )}
     </aside>
+    </>
   );
 }
