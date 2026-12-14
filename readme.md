@@ -2,6 +2,8 @@
 
 > Uma única direção de design para todos os sistemas legados e microssistemas da FINPEC — foco exclusivo em **Web** e **Web Responsive**. Sóbrio, limpo, objetivo, feito para estruturas de dados densas e componentes complexos.
 
+**Versão atual:** 2.0.0 (14/12/2026) · histórico em [`CHANGELOG.md`](CHANGELOG.md) · regras em [`docs/versionamento.md`](docs/versionamento.md).
+
 ---
 
 ## 1 · Contexto do produto
@@ -111,36 +113,37 @@ Superfície branca, borda hairline `1px var(--border)`, raio 14px, `--shadow-sm`
 
 ### Configurações e submenus (menu lateral)
 - **Tudo o que for configuração** — cadastros, criação de acessos, perfis/permissões, parâmetros, integrações etc. — fica como **subitem dentro de um item do menu lateral esquerdo** (ex.: "Configurações" → Cadastros, Criação de acessos, Perfis e permissões). Nunca no rodapé do menu.
-- Sempre que vários itens forem aglutinados sob um item, ele é **expansível/retrátil**: clique no item alterna abrir/fechar (chevron gira 90°), sem navegar. Abre automaticamente quando contém a tela ativa. Subitens: sem ícone, 13px, recuados, com linha-guia vertical. Pode haver mais de um nível (Cadastros → Clientes, Filiais).
+- Sempre que vários itens forem aglutinados sob um item, ele é **expansível/retrátil**: clique no item alterna abrir/fechar (chevron gira 90°), sem navegar. Abre automaticamente quando contém a tela ativa. Subitens: **com ícone próprio** (distinto do pai), 13px, ícone em 56px e texto em 92px a partir da borda, com linha-guia vertical. Pode haver mais de um nível (Cadastros → Clientes, Filiais).
 - Implementado em `Sidebar` via `children` (e `defaultExpanded`) em cada `NavItem`.
 
 ### Tela de Login (padrão para todos os sistemas)
-Referência: `uploads/CleanShot 2026-10-28 at 23.54.07.png`, `…23.55.30.png`, `…23.55.39.png` (FOXEN-AI).
+Referência: PMC² em produção (build 0.2.0122, dez/2026). Código: `LoginScreen` (`components/auth/`), desde a v2.0.0.
 
-- **Layout em 2 colunas, altura total:** painel esquerdo escuro fixo (~500px, quase-preto `#0F0F0E`) + imagem full-bleed à direita (foto aérea real do produto, sem overlay).
-- **Painel esquerdo, de cima para baixo:**
-  1. Lockup: marca FINPEC (logo branco) + nome do sistema ("FOXEN-AI") com o subtítulo em maiúsculas ("FLYING OXEN - ARTIFICIAL INTELLIGENCE").
-  2. Título grande (display, ~38px, branco) — ex.: "Deep & Machine Learning Neural Engine - Cattle Counter".
-  3. Descrição curta (~16px, cinza claro), 3–4 linhas.
-  4. Bloco de acesso: "Acesse sua conta" (~26px) + linha de apoio (~13px).
-  5. **Métodos de login configuráveis:** `SSO` (botão branco "Entrar com Microsoft", logo Microsoft, largura total, ~68px de altura), `Usuário + Senha` (campos + botão Entrar), ou **ambos** (SSO acima, divisor "ou", depois o formulário).
-  6. Nota de rodapé (~12px): ex. "O reset de senha é feito pelo botão acima" (apenas SSO).
-- **Aba "Release notes":** aba vertical presa à borda esquerda da imagem, fundo branco, borda azul (`--primary`), texto azul girado 90° "0.2.0113 Release notes" + chevron. Ao clicar, expande para um painel branco arredondado "Release notes — Build 0.2.0113" com seções recolhíveis (`<details>`): Correções de validação, Evolução da plataforma, Requisitos funcionais, Requisitos não funcionais. A aba continua à direita do painel com o chevron invertido para fechar.
-- **Componente:** `LoginScreen` (`components/auth/`) — `methods="sso" | "password" | "both"`. Logo branco em `assets/finpec-logo-branco.png` (gerado a partir do logo preto); imagem aérea do FOXEN-AI em `assets/login-foxe-aerial.png` (recortada do print de referência).
+- **Composição:** painel escuro (`#0F0F0E`) com **35% da largura** (mínimo `--login-panel-min`, 400px), sempre escuro nos dois temas; imagem do produto cobre o resto, sem overlay.
+- **Painel, de cima para baixo:** lockup (marca + nome do sistema + subtítulo), título, descrição curta e o bloco de acesso.
+- **`methods`** (configuração do ambiente): `"sso"` (botão branco "Entrar com Microsoft (SSO)"), `"password"` (**E-mail de acesso**, senha com **mostrar/ocultar**, Entrar, "Esqueci minha senha") ou `"both"` (SSO, divisor "ou", formulário).
+- **Recuperação indisponível:** `recoveryAvailable={false}` troca o link por um aviso.
+- **Notas de versão:** aba vertical de 42px na divisa painel/imagem, com o número da versão (**só o número, sem códigos de RE**). Abre painel de até 390px sobre a imagem, sem mover o formulário.
+- **Tema e ambiente:** botão sol/lua e selo do ambiente (`environment`, ex.: "Homologação"; omitir em produção) no canto superior direito; no celular, no canto inferior direito.
+- **Imagem:** administrada em Configurações pelo Master (envio, histórico, fixa ou alternando a cada 15 s); o produto traz imagens padrão.
+- **Celular:** uma coluna, sem a imagem, com a aba de notas na borda esquerda.
 
 ### Temas
 Somente **dois modos: Claro e Escuro**. Não existe a opção "Sistema" (seguir o SO) — o usuário alterna manualmente pelo botão sol/lua no rodapé do menu lateral.
 
-### Rodapé do menu lateral (padrão para todos os sistemas)
-De cima para baixo: botão **claro/escuro** + **data e hora** ("28 de out. de 2026 · 23:47") → **bola com iniciais**, nome e perfil + botão **Sair** → **código do release** em mono ("0.2.0022", sem sufixos tipo "· RE-0006"). Implementado em `Sidebar` via `theme`, `onToggleTheme`, `onLogout`, `showClock`, `release`.
+### Menu lateral (padrão para todos os sistemas)
+Referência: PMC² (build 0.2.0122). Código: `Sidebar`, desde a v2.0.0.
+- **Cor segue o tema** (`variant="auto"`, padrão): branco no claro, `--side-app-dark` (#1D1814) no escuro. `variant="dark"` mantém o cromo escuro fixo antigo.
+- **Marca:** símbolo FINPEC (1,3×) + sigla do sistema + subtítulo em duas linhas (`brandSub`).
+- **Itens:** 44px, rótulo 13px, ícone 20px (um ícone distinto por destino); ícone em 24px e texto em 60px. Grupo "Em desenvolvimento": itens `disabled` (esmaecidos, sem clique).
+- **Ativo:** barra `--primary` de 3px + fundo `--primary-soft` (claro) ou azul escuro (escuro).
+- **Compacto:** 76px, só ícones centralizados. **Celular:** gaveta de 284px até 760px (`drawerOpen`/`onCloseDrawer`).
 
-## 4 · Iconografia (Iconography)
+### Rodapé do menu lateral
+De cima para baixo: botão **claro/escuro** + **data** no fuso de São Paulo ("13 de dez. de 2026"; hora opcional com `showTime`) → **bola com iniciais**, nome e perfil + botão **Sair** → **código do release** em mono ("0.2.0122", só a versão, sem sufixos tipo "· RE-0006"). No compacto: data curta ("13/12").
 
-- **Sistema:** ícones de linha estilo **Lucide** — traço de ~1,9px, cantos arredondados (`stroke-linecap/linejoin: round`), grade 24px, renderizados a 18–20px na UI e 15–16px em ações de linha. **Cor padrão de ícone é o azul primário (`--primary`)** sempre que houver ênfase interativa; em contextos neutros herdam `currentColor` (tom do texto). Reserve laranja/vermelho no ícone apenas para marca e alerta.
-- **Formato:** **SVG inline**, não PNG nem fonte de ícone. No design system eles vivem como pequenas funções helper (`Icons.*` em `ui_kits/painel/painel-shared.jsx`) que emitem o `<svg>` — fácil de copiar para qualquer artefato. Os dois redesigns originais usam exatamente esse padrão.
-- **Substituição sinalizada:** não havia um arquivo de fonte/sprite de ícones no repositório (estava vazio), então adotamos o set **Lucide** como o mais próximo do que os redesigns já usavam (mesmo peso de traço e estilo). Se a FINPEC tiver um set proprietário, ele substitui este — **sinalizar ao time**.
-- **Emoji:** nunca. **Unicode como ícone:** apenas setas de tendência (▲ ▼) dentro de chips de KPI e chevrons de paginação (‹ ›) — caso isolado e intencional.
-- **Logo & marca:** ver `assets/` — monograma (chifres de boi estilizados em laranja-queimado) e wordmark "FINPEC" com tracking largo (`--ls-brand 0.18em`).
+### Kanban (quadro de demandas)
+Padrão do FINPEC On Demand, em [`docs/kanban/`](docs/kanban/): `kanban-web.md` (quadro web e modo celular no navegador) e `kanban-pwa.md` (app instalado, com navegação própria: abas inferiores, lista de etapas, folha "Mover para", somente leitura sem rede). Inclui o formato real do cartão (fila, farol com texto, delegação, aging), as responsabilidades de cada sistema e o roteiro de implementação. Ainda **não há componente** de Kanban no bundle.
 
 ---
 
@@ -149,6 +152,7 @@ De cima para baixo: botão **claro/escuro** + **data e hora** ("28 de out. de 20
 **Raiz**
 - `styles.css` — ponto de entrada único (só `@import`s). Consumidores linkam **este** arquivo.
 - `readme.md` — este guia.
+- `VERSION` e `CHANGELOG.md` — versão atual do design system e histórico (regras em `docs/versionamento.md`).
 - `SKILL.md` — wrapper compatível com Agent Skills (Claude Code).
 - `_ds_bundle.js`, `_ds_manifest.json`, `_adherence.oxlintrc.json` — **gerados automaticamente**, não editar.
 
@@ -160,9 +164,11 @@ De cima para baixo: botão **claro/escuro** + **data e hora** ("28 de out. de 20
 - `forms/` — **Field**, **Input**, **Select**, **Checkbox**, **RadioCard**, **MoneyInput** (máscara valor/percentual)
 - `data/` — **KpiCard** (com `prefix` monetário; tom padrão azul `primary`), **DataTable**, **BarChart** (azul), **Pager**
 - `feedback/` — **Toast**, **EmptyState**
-- `navigation/` — **Sidebar** (variantes `dark`, `light`, `white`; recolhível via `collapsed` + `onToggleCollapse`; indicadores por item via `badge`/`tone`/`dot`), **Topbar**
+- `navigation/` — **Sidebar** (variantes `auto` (padrão, segue o tema), `dark`, `light`, `white`; recolhível via `collapsed` + `onToggleCollapse`; indicadores por item via `badge`/`tone`/`dot`), **Topbar**
 - `media/` — **ImageThumb** + **ImageThumbGrid** (thumbnails com legenda e badge), **ImageViewer** (zoom/pan + bounding boxes), **Lightbox** (visualização em tela cheia com navegação prev/next)
 - `finpec-components.css` — camada de classes (`.fp-*`) por trás dos componentes; importada pelo `styles.css`.
+
+**`docs/`** — `versionamento.md` (regras de versão e publicação) e `kanban/` (padrões de Kanban web e PWA).
 
 **`guidelines/`** — cards de especímen (aba Design System): cores (marca, papel, tinta, semântica, chrome escuro), tipografia (display, UI, mono, escala), espaçamento (radii, sombras, escala), marca (logo, monograma).
 
