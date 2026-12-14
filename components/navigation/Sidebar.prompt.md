@@ -32,7 +32,7 @@ Referência visual: PMC² em produção (build 0.2.0122, dez/2026). Código nest
 />
 ```
 
-Props novas: `brandSub` (subtítulo), `disabled` por item, `variant="auto"` (padrão: a cor segue `theme`; `"dark"` mantém o cromo antigo), `showTime` (hora opcional; a data usa `timeZone`, padrão `America/Sao_Paulo`) e `drawerOpen`/`onCloseDrawer` para a gaveta. Filhos exibem `icon`.
+A cor segue `theme` (não há variantes). Outras props: `brandSub` (subtítulo), `disabled` por item, `timeZone` da data (padrão `America/Sao_Paulo`; a data não mostra hora) e `drawerOpen`/`onCloseDrawer` para a gaveta. Filhos exibem `icon`.
 
 ## Medidas
 - Larguras `sidebar-w` (264px) e `sidebar-w-collapsed` (76px); gaveta de `sidebar-drawer-w` (284px, no máximo largura da tela − 32px) até 760px.
@@ -48,7 +48,7 @@ Props novas: `brandSub` (subtítulo), `disabled` por item, `variant="auto"` (pad
 ## Marca
 Só o símbolo FINPEC (escala 1,3×), a sigla do sistema e o subtítulo em duas linhas (maiúsculas pequenas, `muted`). Botão de recolher à direita.
 
-## Rodapé (todas as variantes)
+## Rodapé
 De cima para baixo: botão sol/lua + data no fuso de São Paulo ("13 de dez. de 2026") → avatar com iniciais, nome, perfil e **Sair** → código do release em mono ("0.2.0122"). No compacto: tema, data curta ("13/12"), avatar, Sair e versão empilhados.
 
 - Temas **apenas "light" e "dark"**: nunca ofereça "Sistema".

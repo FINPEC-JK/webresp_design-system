@@ -49,7 +49,6 @@ function LoginScreen({
   subheading = null,
   methods = "sso",
   ssoLabel = "Entrar com Microsoft (SSO)",
-  emailLabel = "E-mail de acesso",
   onSso,
   onSubmit,
   forgotLabel = "Esqueci minha senha",
@@ -170,7 +169,7 @@ function LoginScreen({
     style: { display: "flex", flexDirection: "column", gap: 14 }
   }, React.createElement("label", null, React.createElement("span", {
     style: labelS
-  }, emailLabel, " *"), React.createElement("input", {
+  }, "E-mail de acesso *"), React.createElement("input", {
     style: inputS,
     type: "email",
     value: user,
@@ -1188,12 +1187,10 @@ function Sidebar({
   user = null,
   collapsed = false,
   onToggleCollapse,
-  variant = "auto",
   theme = null,
   onToggleTheme,
   onLogout,
   showClock = true,
-  showTime = false,
   timeZone = "America/Sao_Paulo",
   release = null,
   drawerOpen = false,
@@ -1209,19 +1206,18 @@ function Sidebar({
   }, [showClock]);
   const parts = (() => {
     try {
-      const f = new Intl.DateTimeFormat("pt-BR", { timeZone, day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+      const f = new Intl.DateTimeFormat("pt-BR", { timeZone, day: "numeric", month: "numeric", year: "numeric" }).formatToParts(now);
       const g = (t) => (f.find((x) => x.type === t) || {}).value;
-      return { d: +g("day"), m: +g("month"), y: g("year"), hh: g("hour"), mm: g("minute") };
+      return { d: +g("day"), m: +g("month"), y: g("year") };
     } catch (e) {
-      return { d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear(), hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0") };
+      return { d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear() };
     }
   })();
   const months = ["jan.", "fev.", "mar.", "abr.", "mai.", "jun.", "jul.", "ago.", "set.", "out.", "nov.", "dez."];
   const dateStr = parts.d + " de " + months[parts.m - 1] + " de " + parts.y;
   const shortDate = String(parts.d).padStart(2, "0") + "/" + String(parts.m).padStart(2, "0");
-  const timeStr = parts.hh + ":" + parts.mm;
   const isDark = theme === "dark";
-  const tone = variant === "auto" ? isDark ? "appdark" : "light" : variant;
+  const tone = isDark ? "appdark" : "light";
   const ico = (d) => React.createElement("svg", {
     width: "18",
     height: "18",
@@ -1329,7 +1325,7 @@ function Sidebar({
     "aria-label": "Fechar menu",
     onClick: onCloseDrawer
   }), React.createElement("aside", {
-    className: ["fp-sidebar", collapsed ? "collapsed" : "", tone === "light" || tone === "white" || tone === "appdark" ? tone : "", drawerOpen ? "open" : "", className].filter(Boolean).join(" ")
+    className: ["fp-sidebar", collapsed ? "collapsed" : "", tone, drawerOpen ? "open" : "", className].filter(Boolean).join(" ")
   }, React.createElement("div", {
     className: "fp-side-brand"
   }, React.createElement("div", {
@@ -1381,14 +1377,12 @@ function Sidebar({
     title: isDark ? "Modo claro" : "Modo escuro"
   }, isDark ? moon : sun)), showClock && React.createElement("div", {
     className: "fp-sf-clock",
-    title: dateStr + (showTime ? " · " + timeStr : "")
+    title: dateStr
   }, React.createElement("span", {
     className: "fp-sf-date"
   }, dateStr), React.createElement("span", {
     className: "fp-sf-short"
-  }, shortDate), showTime && React.createElement("span", {
-    className: "fp-sf-time"
-  }, timeStr))), user && React.createElement("div", {
+  }, shortDate))), user && React.createElement("div", {
     className: "fp-side-user"
   }, React.createElement("span", {
     className: "fp-avatar fp-sf-avatar"

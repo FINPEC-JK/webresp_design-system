@@ -53,7 +53,7 @@ function App() {
 
   return (
     <div className={"fp-app" + (collapsed ? " collapsed" : "")}>
-      <Sidebar variant="white" logoSrc="../../assets/finpec-mark.png" activeId={screen} onNavigate={setScreen} user={PAINEL.user} groups={PAINEL.nav} collapsed={collapsed} onToggleCollapse={() => setCollapsed((c) => !c)} />
+      <Sidebar logoSrc="../../assets/finpec-mark.png" activeId={screen} onNavigate={setScreen} user={PAINEL.user} groups={PAINEL.nav} collapsed={collapsed} onToggleCollapse={() => setCollapsed((c) => !c)} />
       <div className="fp-main">
         <Topbar crumbs={CRUMBS[screen] || ["Painel"]}
           actions={<>

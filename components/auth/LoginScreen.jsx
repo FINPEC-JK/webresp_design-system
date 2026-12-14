@@ -36,7 +36,6 @@ export function LoginScreen({
   subheading = null,
   methods = "sso",
   ssoLabel = "Entrar com Microsoft (SSO)",
-  emailLabel = "E-mail de acesso",
   onSso,
   onSubmit,
   forgotLabel = "Esqueci minha senha",
@@ -102,7 +101,7 @@ export function LoginScreen({
             )}
             {showPwd && (
               <form onSubmit={(e) => { e.preventDefault(); if (onSubmit) onSubmit({ user: user, password: pass }); }} style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-                <label><span style={labelS}>{emailLabel} *</span><input style={inputS} type="email" value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" required /></label>
+                <label><span style={labelS}>E-mail de acesso *</span><input style={inputS} type="email" value={user} onChange={(e) => setUser(e.target.value)} autoComplete="username" required /></label>
                 <label><span style={labelS}>Senha *</span>
                   <span style={{ position: "relative", display: "block" }}>
                     <input style={Object.assign({}, inputS, { paddingRight: 46 })} type={showPass ? "text" : "password"} value={pass} onChange={(e) => setPass(e.target.value)} autoComplete="current-password" required />

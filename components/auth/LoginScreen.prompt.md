@@ -15,7 +15,7 @@ Referência visual: PMC² em produção (build 0.2.0122, dez/2026). Código nest
   environment="Homologação" theme={theme} onToggleTheme={alternarTema} />
 ```
 
-Props novas: `emailLabel` (padrão "E-mail de acesso"; `onSubmit` continua entregando `{ user, password }`, com o e-mail em `user`), `recoveryAvailable`/`recoveryUnavailableText`, `environment` (omitir em produção), `theme` + `onToggleTheme`. A senha tem mostrar/ocultar embutido.
+O campo é sempre "E-mail de acesso"; o `onSubmit` entrega `{ user, password }`, com o e-mail em `user`. Outras props: `recoveryAvailable`/`recoveryUnavailableText`, `environment` (omitir em produção), `theme` + `onToggleTheme`. A senha tem mostrar/ocultar embutido.
 
 - **Composição:** painel com 35% da largura (mínimo `login-panel-min`, 400px), sempre escuro, nos dois temas; a imagem cobre o resto, com enquadramento central e sem overlay.
 - **`methods`** (definido pela configuração do ambiente): `"sso"` (botão branco "Entrar com Microsoft (SSO)"), `"password"` (e-mail de acesso, senha com mostrar/ocultar, "Entrar", "Esqueci minha senha") ou `"both"` (SSO, divisor "ou", formulário).
