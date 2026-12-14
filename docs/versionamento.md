@@ -24,12 +24,12 @@ Em dúvida entre dois níveis, use o maior.
    - defina o número pela tabela acima;
    - troque `[Não lançado]` por `[X.Y.Z] — AAAA-MM-DD`, abra uma nova seção `[Não lançado]` vazia e atualize os links de comparação no fim do arquivo;
    - grave o número em `VERSION`.
-5. Faça o merge, crie a tag anotada no commit do merge e a release:
+5. Faça o merge e, em `main` atualizada, crie a tag e a release:
    ```bash
-   git tag -a vX.Y.Z -m "FINPEC Design System vX.Y.Z"
-   git push origin vX.Y.Z
-   gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <trecho do changelog>
+   git checkout main && git pull
+   scripts/release.sh X.Y.Z
    ```
+   O script confere `VERSION` e o `CHANGELOG.md`, cria a tag anotada `vX.Y.Z`, envia a tag e publica a release com o trecho do changelog.
 6. Atualize o design system publicado no Claude (bundle, previews e README) e registre a versão na seção **Versões** do README de lá.
 
 ## Como os sistemas consomem
@@ -38,10 +38,10 @@ Em dúvida entre dois níveis, use o maior.
 - Ao subir de MAJOR, leia *Mudanças incompatíveis* do changelog antes. Ex.: na 2.0.0, quem quiser manter o menu escuro fixo passa `variant="dark"`.
 - Cada sistema registra no próprio changelog a versão do design system que usa.
 
-## Tags existentes
+## Tags
 
-| Tag | Commit | Data |
-|---|---|---|
-| `v1.0.0` | `626535a` | 2026-09-04 |
-| `v1.1.0` | `6973a31` | 2026-10-29 |
-| `v2.0.0` | merge deste PR | 2026-12-14 |
+| Tag | Commit | Data | Comando |
+|---|---|---|---|
+| `v1.0.0` | `626535a` | 2026-09-04 | `scripts/release.sh 1.0.0 626535a` |
+| `v1.1.0` | `6973a31` | 2026-10-29 | `scripts/release.sh 1.1.0 6973a31` |
+| `v2.0.0` | merge do PR #1 | 2026-12-14 | `scripts/release.sh 2.0.0` (em `main`, depois do merge) |

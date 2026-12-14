@@ -23,7 +23,7 @@ Login e menu lateral no padrão do PMC² (build 0.2.0122) e padrão de Kanban do
 - Tokens: `--side-app-dark`, `--sidebar-drawer-w`, `--nav-item-h`, `--nav-icon`, `--login-panel-min`, `--release-tab-w`, `--release-panel-max`, `--kanban-col-w`, `--kanban-col-collapsed`, `--kanban-bp`.
 - `docs/kanban/`: padrão de Kanban web e da versão instalada (PWA), com o formato real do cartão do FOD, divisão de responsabilidades por sistema e roteiro de implementação. São referências estáticas; ainda não há componente de Kanban no bundle.
 - `scripts/rebuild-bundle.ts`: recompila blocos de componentes no `_ds_bundle.js`.
-- Controle de versão: `VERSION`, este `CHANGELOG.md` e `docs/versionamento.md`.
+- Controle de versão: `VERSION`, este `CHANGELOG.md`, `docs/versionamento.md` e `scripts/release.sh` (tag + release no GitHub).
 
 ### Alterado
 - `Sidebar`: itens com 44px, rótulos de 13px e ícones de 20px; alinhamento 24/60 (principal) e 56/92 (subitens).
