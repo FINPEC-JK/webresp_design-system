@@ -36,7 +36,7 @@ export interface SidebarUser {
 
 /**
  * Application sidebar with grouped navigation and a footer holding: light/dark
- * toggle + date/time, user avatar (initials) + name + profile + logout, and the release code.
+ * toggle + date, user avatar (initials) + name + profile + logout, and the release code.
  */
 export interface SidebarProps {
   /** Wordmark text. @default "FINPEC" */
@@ -55,18 +55,14 @@ export interface SidebarProps {
   collapsed?: boolean;
   /** Toggle handler for the hamburger button. When provided, the button renders. */
   onToggleCollapse?: () => void;
-  /** Superfície. "auto" segue `theme` (branco no claro, side-app-dark no escuro) — padrão PMC². "dark" = cromo fixo antigo. @default "auto" */
-  variant?: "auto" | "dark" | "light" | "white";
-  /** Current app theme. Only two modes exist: "light" | "dark" (no "system"). Drives the toggle icon (sun = light, moon = dark). */
+  /** Tema da aplicação: só "light" | "dark" (sem "Sistema"). Define a cor do menu (branco no claro, side-app-dark no escuro) e o ícone sol/lua. @default "light" */
   theme?: "light" | "dark" | null;
   /** Theme toggle handler. When provided, the light/dark button renders in the footer. */
   onToggleTheme?: () => void;
   /** Logout handler. When provided (and `user` is set), the "Sair" button renders beside the user. */
   onLogout?: () => void;
-  /** Mostra a data no rodapé ("13 de dez. de 2026"; "13/12" no modo compacto). @default true */
+  /** Mostra a data no rodapé ("13 de dez. de 2026"; "13/12" no modo compacto), sem hora. @default true */
   showClock?: boolean;
-  /** Acrescenta a hora à data. @default false */
-  showTime?: boolean;
   /** Fuso da data. @default "America/Sao_Paulo" */
   timeZone?: string;
   /** Só o número da versão, em mono, ex.: "0.2.0122" — sem códigos de RE ou chamado. */

@@ -2,7 +2,7 @@ import React from "react";
 
 /**
  * Application sidebar (padrão PMC², dez/2026). Cor ligada ao tema da aplicação
- * (variant "auto": branco no claro, side-app-dark no escuro), marca com símbolo +
+ * (branco no claro, side-app-dark no escuro), marca com símbolo +
  * sigla + subtítulo, grupos expansíveis, filhos com ícone próprio, itens
  * desabilitados, rodapé com tema, data (fuso de São Paulo), usuário e versão.
  * `groups` is [{ label, items:[{ id, label, icon?, badge?, hot?, disabled?,
@@ -19,12 +19,10 @@ export function Sidebar({
   user = null,
   collapsed = false,
   onToggleCollapse,
-  variant = "auto",
   theme = null,
   onToggleTheme,
   onLogout,
   showClock = true,
-  showTime = false,
   timeZone = "America/Sao_Paulo",
   release = null,
   drawerOpen = false,
@@ -39,17 +37,16 @@ export function Sidebar({
   }, [showClock]);
   const parts = (() => {
     try {
-      const f = new Intl.DateTimeFormat("pt-BR", { timeZone, day: "numeric", month: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+      const f = new Intl.DateTimeFormat("pt-BR", { timeZone, day: "numeric", month: "numeric", year: "numeric" }).formatToParts(now);
       const g = (t) => (f.find((x) => x.type === t) || {}).value;
-      return { d: +g("day"), m: +g("month"), y: g("year"), hh: g("hour"), mm: g("minute") };
-    } catch (e) { return { d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear(), hh: String(now.getHours()).padStart(2, "0"), mm: String(now.getMinutes()).padStart(2, "0") }; }
+      return { d: +g("day"), m: +g("month"), y: g("year") };
+    } catch (e) { return { d: now.getDate(), m: now.getMonth() + 1, y: now.getFullYear() }; }
   })();
   const months = ["jan.","fev.","mar.","abr.","mai.","jun.","jul.","ago.","set.","out.","nov.","dez."];
   const dateStr = parts.d + " de " + months[parts.m - 1] + " de " + parts.y;
   const shortDate = String(parts.d).padStart(2, "0") + "/" + String(parts.m).padStart(2, "0");
-  const timeStr = parts.hh + ":" + parts.mm;
   const isDark = theme === "dark";
-  const tone = variant === "auto" ? (isDark ? "appdark" : "light") : variant;
+  const tone = isDark ? "appdark" : "light";
   const ico = (d) => <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" dangerouslySetInnerHTML={{ __html: d }} />;
   const sun = ico('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>');
   const moon = ico('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>');
@@ -114,7 +111,7 @@ export function Sidebar({
   return (
     <>
     {drawerOpen && onCloseDrawer && <button className="fp-side-scrim" aria-label="Fechar menu" onClick={onCloseDrawer} />}
-    <aside className={["fp-sidebar", collapsed ? "collapsed" : "", tone === "light" || tone === "white" || tone === "appdark" ? tone : "", drawerOpen ? "open" : "", className].filter(Boolean).join(" ")}>
+    <aside className={["fp-sidebar", collapsed ? "collapsed" : "", tone, drawerOpen ? "open" : "", className].filter(Boolean).join(" ")}>
       <div className="fp-side-brand">
         <div className="fp-side-lockup">
           {logoSrc ? <img className="fp-side-mark" src={logoSrc} alt="" /> : null}
@@ -159,8 +156,8 @@ export function Sidebar({
               )}
               </div>
               {showClock && (
-                <div className="fp-sf-clock" title={dateStr + (showTime ? " · " + timeStr : "")}>
-                  <span className="fp-sf-date">{dateStr}</span><span className="fp-sf-short">{shortDate}</span>{showTime && <span className="fp-sf-time">{timeStr}</span>}
+                <div className="fp-sf-clock" title={dateStr}>
+                  <span className="fp-sf-date">{dateStr}</span><span className="fp-sf-short">{shortDate}</span>
                 </div>
               )}
             </div>

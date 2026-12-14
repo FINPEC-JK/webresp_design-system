@@ -8,7 +8,7 @@ A versão atual está no arquivo [`VERSION`](../VERSION); o histórico, no [`CHA
 
 | Tipo | Quando | Exemplos |
 |---|---|---|
-| **MAJOR** (`X`.0.0) | Quem consome precisa mudar algo, ou a tela muda sem a pessoa pedir | Remover/renomear componente, prop, classe `.fp-*` ou token; trocar o valor padrão de uma prop; mudar o significado de um token; mudar textos padrão de componentes |
+| **MAJOR** (`X`.0.0) | Uma nova definição substitui a anterior: quem consome precisa mudar algo, ou a tela muda sem a pessoa pedir. O jeito antigo é removido, não mantido como opção | Remover/renomear componente, prop, classe `.fp-*` ou token; trocar o valor padrão de uma prop; mudar o significado de um token; mudar textos padrão de componentes |
 | **MINOR** (x.`Y`.0) | Algo novo, que não altera o que já existe | Componente, prop opcional, token ou variante novos; nova documentação de padrão |
 | **PATCH** (x.y.`Z`) | Correção sem mudar a API nem a intenção visual | Bug de layout, contraste, acessibilidade, erro de digitação, ajuste em docs |
 
@@ -16,7 +16,7 @@ Em dúvida entre dois níveis, use o maior.
 
 ## Como publicar uma versão
 
-1. Trabalhe numa branch (`ds/<assunto>`). Cada mudança relevante entra em **`## [Não lançado]`** no `CHANGELOG.md`, na seção certa: *Mudanças incompatíveis*, *Adicionado*, *Alterado*, *Corrigido*, *Removido*.
+1. Trabalhe numa branch (`ds/<assunto>`). Cada mudança relevante entra em **`## [Não lançado]`** no `CHANGELOG.md`, na seção certa: *Novas definições (substituem as anteriores)*, *Adicionado*, *Alterado*, *Corrigido*, *Removido* e, quando houver remoção, *Para migrar*.
 2. Se mexeu em componente, recompile o bundle:
    `bun scripts/rebuild-bundle.ts . components/<pasta>/<Componente>.jsx`
 3. Abra um pull request para `main`. A descrição repete o trecho do changelog.
@@ -35,7 +35,7 @@ Em dúvida entre dois níveis, use o maior.
 ## Como os sistemas consomem
 
 - Fixe uma versão: use a tag (`…/webresp_design-system/vX.Y.Z/…` ou `git submodule` apontando para a tag), nunca `main`.
-- Ao subir de MAJOR, leia *Mudanças incompatíveis* do changelog antes. Ex.: na 2.0.0, quem quiser manter o menu escuro fixo passa `variant="dark"`.
+- Ao subir de MAJOR, leia *Novas definições*, *Removido* e *Para migrar* do changelog antes. Ex.: na 2.0.0, remover `variant` e `showTime` do `Sidebar` e `emailLabel` do `LoginScreen` (veja *Para migrar*).
 - Cada sistema registra no próprio changelog a versão do design system que usa.
 
 ## Tags

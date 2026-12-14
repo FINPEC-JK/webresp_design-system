@@ -9,28 +9,38 @@ _Nada ainda._
 
 ## [2.0.0] — 2026-12-14
 
-Login e menu lateral no padrão do PMC² (build 0.2.0122) e padrão de Kanban do FINPEC On Demand.
+Novas definições de login e menu lateral (padrão do PMC², build 0.2.0122) e padrão de Kanban do FINPEC On Demand. **Substituem as definições anteriores**: o jeito antigo deixou de existir no código e na documentação.
 
-### ⚠️ Mudanças incompatíveis
-- **`Sidebar`: `variant` passou de `"dark"` para `"auto"` por padrão.** A cor do menu agora segue `theme` (branco no claro, `--side-app-dark` no escuro). Para manter o visual anterior, passe `variant="dark"`.
-- **`Sidebar`: o rodapé mostra só a data** ("13 de dez. de 2026"), no fuso `America/Sao_Paulo`. Para exibir a hora, passe `showTime`.
-- **`LoginScreen`: textos padrão trocados** — campo "E-mail de acesso" (antes "Usuário"), "Esqueci minha senha" (antes "Esqueci a senha"), "Entrar com Microsoft (SSO)". O `onSubmit` continua entregando `{ user, password }`, com o e-mail em `user`.
-- **`LoginScreen`: layout** — painel com 35% da largura (mínimo 400px) em vez de 500px fixos; título menor; aba de notas com 42px.
+### Novas definições (substituem as anteriores)
+- **Menu lateral (`Sidebar`)**
+  - A cor segue o tema da aplicação: branco no claro, `--side-app-dark` no escuro. Não há mais variantes de cor.
+  - Marca com símbolo FINPEC (1,3×), sigla do sistema e subtítulo (`brandSub`).
+  - Itens de 44px, rótulos de 13px, ícones de 20px; alinhamento 24/60 (principal) e 56/92 (subitens).
+  - Subitens com ícone próprio.
+  - Itens desabilitados (`disabled`) para o grupo "Em desenvolvimento".
+  - Rodapé: tema → **data** no fuso `America/Sao_Paulo` ("13 de dez. de 2026"; "13/12" no compacto), **sem hora** → usuário e Sair → código do release só com o número da versão.
+  - No celular (até 760px, dentro de `.fp-app`): gaveta de 284px (`drawerOpen`/`onCloseDrawer`).
+- **Tela de login (`LoginScreen`)**
+  - Painel escuro com 35% da largura (mínimo 400px) e imagem do produto no restante.
+  - Acesso por SSO ("Entrar com Microsoft (SSO)"), **E-mail de acesso** + senha (com mostrar/ocultar) ou ambos; "Esqueci minha senha" ou aviso de recuperação indisponível (`recoveryAvailable`).
+  - Selo do ambiente (`environment`) e botão de tema (`theme`/`onToggleTheme`) no canto superior direito; no celular, no canto inferior direito.
+  - Aba de notas de versão com 42px e painel de até 390px, com a versão só pelo número.
+  - Celular: uma coluna, sem a imagem.
+- **Kanban:** padrão web e da versão instalada (PWA) em `docs/kanban/`, com o formato real do cartão do FOD, responsabilidades por sistema e roteiro de implementação (referências estáticas; ainda sem componente no bundle).
+
+### Removido
+- `Sidebar`: prop `variant` e as variantes `dark` (cromo escuro fixo), `light` e `white`; prop `showTime` (hora no rodapé).
+- `LoginScreen`: rótulo "Usuário" e a prop `emailLabel`.
+- `ui_kits/painel/menu-opcoes.html` (comparação das antigas variantes do menu).
 
 ### Adicionado
-- `Sidebar`: `brandSub` (subtítulo da marca), `disabled` por item (grupo "Em desenvolvimento"), ícones em subitens, `showTime`, `timeZone`, `drawerOpen`/`onCloseDrawer` (gaveta de 284px até 760px dentro de `.fp-app`), data curta "13/12" no modo compacto.
-- `LoginScreen`: mostrar/ocultar senha, `recoveryAvailable`/`recoveryUnavailableText`, `environment` (selo do ambiente), `theme`/`onToggleTheme`, `emailLabel`, layout em coluna única no celular.
 - Tokens: `--side-app-dark`, `--sidebar-drawer-w`, `--nav-item-h`, `--nav-icon`, `--login-panel-min`, `--release-tab-w`, `--release-panel-max`, `--kanban-col-w`, `--kanban-col-collapsed`, `--kanban-bp`.
-- `docs/kanban/`: padrão de Kanban web e da versão instalada (PWA), com o formato real do cartão do FOD, divisão de responsabilidades por sistema e roteiro de implementação. São referências estáticas; ainda não há componente de Kanban no bundle.
-- `scripts/rebuild-bundle.ts`: recompila blocos de componentes no `_ds_bundle.js`.
-- Controle de versão: `VERSION`, este `CHANGELOG.md`, `docs/versionamento.md` e `scripts/release.sh` (tag + release no GitHub).
+- `scripts/rebuild-bundle.ts` (recompila blocos do `_ds_bundle.js`) e `scripts/release.sh` (tag + release no GitHub).
+- Controle de versão: `VERSION`, este `CHANGELOG.md` e `docs/versionamento.md`.
 
-### Alterado
-- `Sidebar`: itens com 44px, rótulos de 13px e ícones de 20px; alinhamento 24/60 (principal) e 56/92 (subitens).
-- `readme.md` e `*.prompt.md` de `LoginScreen` e `Sidebar` atualizados para o novo padrão.
-
-### Mantido de propósito
-- O código do release continua **só com o número da versão** (sem códigos de RE ou chamado), no menu e na tela de login.
+### Para migrar
+- Remova `variant` e `showTime` das chamadas de `Sidebar` e passe `theme` (o mesmo do botão sol/lua).
+- Remova `emailLabel` de `LoginScreen`; o `onSubmit` continua entregando `{ user, password }`, com o e-mail em `user`.
 
 ## [1.1.0] — 2026-10-29
 

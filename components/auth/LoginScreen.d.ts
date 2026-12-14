@@ -34,8 +34,6 @@ export interface LoginScreenProps {
   /** @default "Esqueci a senha" */
   forgotLabel?: React.ReactNode;
   onForgot?: () => void;
-  /** Rótulo do campo de usuário. @default "E-mail de acesso" */
-  emailLabel?: React.ReactNode;
   /** false = troca o link "Esqueci minha senha" pelo aviso de recuperação indisponível. @default true */
   recoveryAvailable?: boolean;
   recoveryUnavailableText?: React.ReactNode;

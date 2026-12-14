@@ -69,7 +69,7 @@ A metáfora central é **"papel & tinta"**: superfícies de papel creme quente e
 - **Verde pastel (`--ok #4C9A5E`, soft `#E9F3E5`)** para positivo/sucesso — tom suave, conforme referência, sem competir com o azul.
 - **Vermelho (`--danger #C8382B`)** é **exclusivo de perigo/alerta**: indicadores críticos, chamadas de atenção severas, ações destrutivas confirmadas. **Não** use vermelho em botões de "Cancelar" (esses são `ghost`/`secondary` neutros) nem em estados comuns.
 - Canvas creme quente (`--bg #F4F2EE`), cards brancos (`--surface`), recessos creme (`--surface-2`), bordas hairline quentes (`--border #E7E3DB`).
-- **Chrome escuro quente** para a sidebar escura e arte de login (`--side #181612`) — preto-marrom, nunca preto puro nem cinza-azulado.
+- **Escuros quentes**, nunca preto puro nem cinza-azulado: menu lateral no tema escuro em `--side-app-dark` (#1D1814); painel de login em #0F0F0E; `--side` (#181612) e família seguem como base dos textos e bordas do menu escuro.
 - Texto em 4 tons quentes: `--ink` → `--ink-2` → `--muted` → `--faint`.
 - Semânticos em quatro canais (success/warn/danger/info), cada um com tripla solid / soft / ink.
 
@@ -101,7 +101,7 @@ Superfície branca, borda hairline `1px var(--border)`, raio 14px, `--shadow-sm`
 **Estados de interação**
 - **Hover:** botões primary escurecem (`--primary-hover`); superfícies neutras vão para `--surface-2`; linhas de tabela ganham fundo `--surface-2`; bordas passam de `--border-strong` para `--faint`.
 - **Press:** `translateY(.5px)` + cor mais escura (`--primary-press`). Sutil, tátil.
-- **Active (nav):** a linha ativa lê `--nav-active-bg` / `--nav-active-fg` (custom properties na raiz da sidebar) + barra azul de 3px na borda esquerda. Na variante **escura** o fundo ativo é `--side-active-bg` com texto branco; nas variantes **clara (papel)** e **branca (lúcida)** vira `--primary-soft` + `--primary-ink`. A `Sidebar` aceita `variant="dark" | "light" | "white"` — veja as três opções lado a lado em `ui_kits/painel/menu-opcoes.html`. A variante **branca** ainda tinge os ícones de azul.
+- **Active (nav):** a linha ativa lê `--nav-active-bg` / `--nav-active-fg` (custom properties na raiz da sidebar) + barra azul de 3px na borda esquerda. No tema claro o fundo ativo é `--primary-soft` + `--primary-ink`; no escuro, azul escuro com texto branco.
 
 **Imagens & gráficos**
 - Gráficos **sóbrios e limpos**: trilho em `--accent-soft`, preenchimento sólido `--accent`, tooltip nativo no hover. Sem eixos pesados, sem grid 3D, sem múltiplas cores berrantes. O dado fala; o gráfico cala.
@@ -133,14 +133,14 @@ Somente **dois modos: Claro e Escuro**. Não existe a opção "Sistema" (seguir 
 
 ### Menu lateral (padrão para todos os sistemas)
 Referência: PMC² (build 0.2.0122). Código: `Sidebar`, desde a v2.0.0.
-- **Cor segue o tema** (`variant="auto"`, padrão): branco no claro, `--side-app-dark` (#1D1814) no escuro. `variant="dark"` mantém o cromo escuro fixo antigo.
+- **Cor segue o tema** (`theme`): branco no claro, `--side-app-dark` (#1D1814) no escuro. Não há variantes de cor.
 - **Marca:** símbolo FINPEC (1,3×) + sigla do sistema + subtítulo em duas linhas (`brandSub`).
 - **Itens:** 44px, rótulo 13px, ícone 20px (um ícone distinto por destino); ícone em 24px e texto em 60px. Grupo "Em desenvolvimento": itens `disabled` (esmaecidos, sem clique).
 - **Ativo:** barra `--primary` de 3px + fundo `--primary-soft` (claro) ou azul escuro (escuro).
 - **Compacto:** 76px, só ícones centralizados. **Celular:** gaveta de 284px até 760px (`drawerOpen`/`onCloseDrawer`).
 
 ### Rodapé do menu lateral
-De cima para baixo: botão **claro/escuro** + **data** no fuso de São Paulo ("13 de dez. de 2026"; hora opcional com `showTime`) → **bola com iniciais**, nome e perfil + botão **Sair** → **código do release** em mono ("0.2.0122", só a versão, sem sufixos tipo "· RE-0006"). No compacto: data curta ("13/12").
+De cima para baixo: botão **claro/escuro** + **data** no fuso de São Paulo ("13 de dez. de 2026", sem hora) → **bola com iniciais**, nome e perfil + botão **Sair** → **código do release** em mono ("0.2.0122", só a versão, sem sufixos tipo "· RE-0006"). No compacto: data curta ("13/12").
 
 ### Kanban (quadro de demandas)
 Padrão do FINPEC On Demand, em [`docs/kanban/`](docs/kanban/): `kanban-web.md` (quadro web e modo celular no navegador) e `kanban-pwa.md` (app instalado, com navegação própria: abas inferiores, lista de etapas, folha "Mover para", somente leitura sem rede). Inclui o formato real do cartão (fila, farol com texto, delegação, aging), as responsabilidades de cada sistema e o roteiro de implementação. Ainda **não há componente** de Kanban no bundle.
@@ -164,7 +164,7 @@ Padrão do FINPEC On Demand, em [`docs/kanban/`](docs/kanban/): `kanban-web.md` 
 - `forms/` — **Field**, **Input**, **Select**, **Checkbox**, **RadioCard**, **MoneyInput** (máscara valor/percentual)
 - `data/` — **KpiCard** (com `prefix` monetário; tom padrão azul `primary`), **DataTable**, **BarChart** (azul), **Pager**
 - `feedback/` — **Toast**, **EmptyState**
-- `navigation/` — **Sidebar** (variantes `auto` (padrão, segue o tema), `dark`, `light`, `white`; recolhível via `collapsed` + `onToggleCollapse`; indicadores por item via `badge`/`tone`/`dot`), **Topbar**
+- `navigation/` — **Sidebar** (cor segue o tema; recolhível via `collapsed` + `onToggleCollapse`; indicadores por item via `badge`/`tone`/`dot`), **Topbar**
 - `media/` — **ImageThumb** + **ImageThumbGrid** (thumbnails com legenda e badge), **ImageViewer** (zoom/pan + bounding boxes), **Lightbox** (visualização em tela cheia com navegação prev/next)
 - `finpec-components.css` — camada de classes (`.fp-*`) por trás dos componentes; importada pelo `styles.css`.
 
@@ -175,7 +175,6 @@ Padrão do FINPEC On Demand, em [`docs/kanban/`](docs/kanban/): `kanban-web.md` 
 **`ui_kits/`** — recriações navegáveis dos produtos:
 - `painel/` — **Painel do Investidor/Admin**: `index.html` (app completo: login → dashboard → CPRFs → nova emissão), `painel-shared.jsx` (ícones + dados mock), `painel-screens.jsx` (telas).
 - `foxe/` — **FOXEN-AI**: `index.html` (Início, Contagens IA, Revisão, Usuários; tema claro/escuro + accents), `foxe-theme.js`, `foxe-shared.jsx`, `foxe-screens.jsx`.
-- `painel/menu-opcoes.html` — as três variantes de Sidebar lado a lado.
 
 **`templates/painel-dashboard/`** — template DC copiável do dashboard do Painel.
 
